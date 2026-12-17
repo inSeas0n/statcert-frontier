@@ -17,6 +17,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Verify SHA256SUMS.txt integrity manifest
+        run: sha256sum -c SHA256SUMS.txt
+
       - name: Install elan and Lean 4.37.0
         run: |
           curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.37.0
@@ -27,6 +30,7 @@ jobs:
           lake -d lean build
           (cd lean && lake env lean -D warningAsError=true -D warn.sorry=true VerifyAxioms.lean)
           (cd lean && lake env lean -D warningAsError=true -D warn.sorry=true --run EmitGoldenVectors.lean)
+          git diff --exit-code artifacts/golden_vectors.json artifacts/golden_vectors.json.sha256
           for f in lean/neg/neg_*.lean; do
             if lake -d lean env lean "$f" >/dev/null 2>&1; then
               echo "ERROR: negative control unexpectedly passed: $f"
@@ -44,6 +48,11 @@ jobs:
         uses: astral-sh/setup-uv@v5
       - run: uv sync --extra dev
 
+      - name: Verify 3-way golden parity and Simon (1989) exact table
+        run: |
+          uv run --no-sync statcert verify-golden
+          uv run --no-sync statcert simon-table
+
       - name: Run Z3 + SymPy symbolic proofs
         run: uv run --no-sync python proofs/symbolic/verify_statcert_z3.py
 
@@ -52,3 +61,20 @@ jobs:
           uv run --no-sync python -m pytest -v
           uv run --no-sync ruff check .
           uv run --no-sync ty check
+
+  verify-paper-pdf:
+    runs-on: ubuntu-latest
+    env:
+      CUDA_VISIBLE_DEVICES: "-1"
+      HIPPO_TELEMETRY: "0"
+      CONNECTOME_DISABLE_LEDGER: "1"
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: taiki-e/install-action@v2
+        with:
+          tool: tectonic
+      - name: Compile CC-BY-4.0 Technical Report (paper/main.pdf)
+        run: |
+          tectonic -X compile paper/main.tex
+          test -s paper/main.pdf

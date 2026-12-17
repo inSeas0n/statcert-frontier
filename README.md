@@ -1,87 +1,78 @@
-# StatCert v1.0.0
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="assets/hero-light.svg">
+    <img alt="StatCert v1.0.0: Proof-Carrying Study-Design Types, Blind-Holdout Linearity, Anytime-Valid Ville/e-LOND & Source-Exclusion Claim Certifier" src="assets/hero-light.svg" width="100%">
+  </picture>
+</p>
 
-**Proof-Carrying Study-Design Types, Blind-Holdout Linearity, Anytime-Valid e-Value/Ville Soundness & Source-Exclusion Claim Certifier**
+<p align="center">
+  <a href="lean/VerifyAxioms.lean"><img src="https://img.shields.io/badge/Lean_4.37.0-71_Theorems_%C2%B7_0_Mathlib-1a73e8?style=flat-square" alt="Lean 4.37.0"></a>
+  <a href="formalization.yaml"><img src="https://img.shields.io/badge/Kernels-5%2F5_Paranoid_%2B_Palomar-188038?style=flat-square" alt="5-Kernel Audit"></a>
+  <a href="artifacts/golden_vectors.json"><img src="https://img.shields.io/badge/Parity-24%2F24_%C2%B7_0.0--ULP-0f9d58?style=flat-square" alt="3-Way Parity"></a>
+  <a href="https://github.com/inSeas0n/statcert-frontier/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/inSeas0n/statcert-frontier/ci.yml?branch=main&style=flat-square&label=CI" alt="CI"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT_%2F_CC0--1.0_%2F_CC--BY--4.0-5f6368?style=flat-square" alt="Licenses"></a>
+  <a href="llms.txt"><img src="https://img.shields.io/badge/Agent_Index-llms.txt-7472fe?style=flat-square" alt="Agent Index"></a>
+</p>
 
-StatCert is a CPU-only (`0 B` GPU) formal verification and runtime certification library for empirical research pipelines, clinical/Phase II study designs, and AI evaluation harnesses. It pairs a zero-Mathlib, zero-`Classical.choice` Pure-`Init` Lean `4.37.0` proof tower with a Z3 + SymPy symbolic verifier, a zero-dependency zero-FMA C++20/AVX-512 native engine, and a drop-in Python (`Law 5A1`) certifier.
+<!-- fleet:constellation:start -->
+> **[@inSeas0n Research Constellation](https://github.com/inSeas0n)** · [Pillar III · Formal Verification & Silicon](https://jordanendres.com/systems) · Related: [`probcert-frontier`](https://github.com/inSeas0n/probcert-frontier) · [`sqlcert-frontier`](https://github.com/inSeas0n/sqlcert-frontier) · [`typeconfguard-frontier`](https://github.com/inSeas0n/typeconfguard-frontier) · [`qeccert-frontier`](https://github.com/inSeas0n/qeccert-frontier) · [Agent Index](llms.txt) · [All Repos](https://github.com/inSeas0n/inSeas0n/blob/main/docs/CATALOG.md)
+<!-- fleet:constellation:end -->
 
----
+# StatCert (`v1.0.0`): Proof-Carrying Study-Design Types & Source-Exclusion Certifier
 
-## Core Laws Verified (ST1–ST5)
+**Author:** Jordan D. Endres (`Independent Researcher`, ORCID [0009-0007-1081-324X](https://orcid.org/0009-0007-1081-324X), [jordanendres.com](https://jordanendres.com)) · **Preprint:** [Preprint PDF (`v1.0.0`)](https://github.com/inSeas0n/statcert-frontier/releases/download/v1.0.0/statcert-frontier-v1.0.0.pdf) ([LaTeX Source](paper/main.tex), [CC-BY-4.0](LICENSE-DOCS-CC-BY-4.0))
 
-| Law | Formal Property | Verified Counterexample / Refutation |
-| --- | --- | --- |
-| **ST1** | Linear single-shot `HoldoutToken` conservation (`uses <= 1`, `trainTaint = false`) and monotonic `EpistemicTier` typing | `BUG1` double-peek holdout (`uses = 2`); `ATK-02` blind-holdout training/tuning taint |
-| **ST2** | Finite-space Ville optional-stopping inequality (`P(W_tau >= 1/alpha) <= alpha`), martingale wealth closure, exact rational Simon two-stage Type-I & power soundness | `BUG2` 2-look fixed-horizon FWER = `39/400 = 0.0975 > 0.05`; `ATK-04` running-max wealth substitution |
-| **ST3** | Weighted e-Bonferroni / e-LOND alpha-spending (`sum(gamma_i) <= 1 => FWER <= alpha`), constructive cluster-ID deduplication (`dedupClusterIds_nodup`), Kish `DEFF = 1 + (m-1)*rho` | `BUG3` quadruplicated cluster rows (`m = 4, rho = 1 => DEFF = 4`); `ATK-05` over-budget spending |
-| **ST4** | Matched-denominator subgroup non-regression hard gate (`w_cand = w_base` & per-stratum non-regression `=>` aggregate non-regression), `NaN`/`Inf` isolation, thin-support `n < 5` null display without aggregate exclusion | `BUG4a` Simpson denominator shift (`0.50 -> 0.70` while every stratum regresses); `ATK-09` masked subgroup regression |
-| **ST5** | Datamarked evidence-span provenance non-interference (`arXiv:2612.00409`) and grounded trusted citations | `BUG4b` procedural `"EXCLUDE SOURCE"` injection flipping unfiltered verdicts (`20/20` naive flips vs `0/20` datamarked flips) |
+> **Affiliation Disclaimer:** This work is independent research by Jordan D. Endres and is not affiliated with, endorsed by, sponsored by, or officially connected to Google LLC, Google DeepMind, Alphabet Inc., or Springer Nature / Nature Portfolio. Preprints are self-published independent technical reports; any references to Gemini or Google products denote third-party tools used or evaluated, and all trademarks belong to their respective owners.
 
----
+## Five Formal Laws (`ST1`–`ST5`, Strictly `0 B` GPU)
 
-## Measured Verification & Benchmark Results (`v1.0.0`)
+`StatCert v1.0.0` certifies empirical study pipelines, clinical Phase II designs, and AI evaluation harnesses with **3-way bit-exact parity** across **Pure-`Init` Lean `4.37.0`**, **Z3 + SymPy `Rational`**, and **zero-FMA `C++20/AVX-512`**:
 
-- **Pure-`Init` Lean `4.37.0` Tower (`lean/`):** `60` public theorems (`71` total positive theorems), `0` Mathlib imports, `0` `sorryAx`, `0` `native_decide`, `0` `Lean.ofReduceBool`, `0` `bv_decide`, `0` `grind`, **`0` `Classical.choice` across all `60` public theorems** (`42` zero-axiom `[]`, `17` `[propext]`, `1` `[propext, Quot.sound]`).
-- **Palomar Multi-Kernel Audit (`lean/Challenge.lean`, `formalization.yaml`, `comparator.json`):** `palomar_ready: true`, `5/5` independent Lean kernels passed (`con-leche`, `con-ron`, `lean-kernel-challenge`, `leanchecker-paranoid`, `nanoda_bin`), `10/10` negative controls (`lean/neg/neg_01..neg_10.lean`) fail genuine kernel elaboration (`rc = 1`).
-- **Z3 + SymPy Symbolic Verification (`proofs/symbolic/verify_statcert_z3.py`):** `17/17` Z3 SAT/UNSAT checks (`0` `z3.unknown`) + `10/10` exact `Fraction` ↔ SymPy `Rational` Simon two-stage cross-checks.
-- **Cohort A — 3-Way Semantic Parity & Structured Studies (`artifacts/phase1_report.json`):**
-  - `24/24` Lean `4.37.0` golden vectors bit-exact in Python/Rational/SymPy, `21/21` exact in C++20/AVX-512, `3/3` arbitrary-precision Simon binomial proofs exact in `Fraction`/SymPy, and 3-way SHA-256 bit-exact match (`c8cdb1a8ac475325d72fa9ff698378a7a2bd9872f9c5fff912df5538991aa34f`).
-  - `24/24` structured study protocols (including `10/10` Simon 1989 Table 1 optimal & minimax Phase II designs).
-  - `20/20` SciFact-style datamarking packets: **`0/20` verdict flips** under StatCert ST5 datamarking (`20/20` grounded citations preserved) vs. **`20/20` flips** under unfiltered baseline evaluation.
-- **Cohort B — Read-Only Channel-1 Audit & Ryzen 7 9800X3D AVX-512 Performance (`0 B` GPU):**
-  - Strictly read-only (`?mode=ro&immutable=1`) audit of live `ev_calibration.sqlite` (`63` rows, `60` resolved, `0` non-finite cells, `0` duplicate IDs, `read_only_verified: true`) and `15/15` sibling Constellation `phase1_report.json` manifests (`zero_sibling_writes_verified: true`).
-  - **Paired Cluster-Bootstrap (`n_boot = 5,000`, `256` clusters):** `0.765 ms` AVX-512 vs. `1.082 ms` C++20 scalar (`1.42x`) vs. `610.25 ms` Python (**`798.1x`**), **`0.0`-ULP raw IEEE-754 bit-exact parity** across all `5,000` replicates (AVX-512 == Scalar == Python).
-  - **High-Throughput Cluster-Bootstrap (`n_boot = 50,000`, `1,024` clusters, `51.2M` draws):** `25.56 ms` AVX-512 (**`2.00B` cluster draws/sec**, `1.52x` vs. scalar, **`0.0`-ULP**).
-  - **Batched Ville / e-LOND Trajectory (`128` arms × `4,096` steps = `524,288` factors):** `0.0965 ms` AVX-512 vs. `1.072 ms` C++20 scalar (**`11.11x`**) vs. `38.16 ms` Python (**`395.5x`**), **`0.0`-ULP** bit-exact parity.
-- **Cohort C — Adversarial Red-Team Matrix:** **`12/12`** attacks (`ATK-01`..`ATK-12`) blocked fail-closed.
+1. **`ST1` Blind-Holdout & Epistemic Tiers:** Enforces single-shot `HoldoutToken` (`uses <= 1`, `trainTaint = false`) and monotonic `EpistemicTier`; blocks double-peek (`BUG1`/`ATK-01`) and taint (`ATK-02`).
+2. **`ST2` Anytime-Valid Ville & Exact Simon:** Proves finite-space Ville (`P(W_tau >= 1/alpha) <= alpha`), wealth closure, and exact Simon (1989) Type-I/power; refutes 2-look FWER (`39/400 = 0.0975`, `BUG2a`/`ATK-03`) and running-max wealth (`BUG2b`/`ATK-04`).
+3. **`ST3` e-LOND & Cluster-ID DEFF:** Proves weighted e-Bonferroni/e-LOND (`sum(gamma_i) <= 1 => FWER <= alpha`), `dedupClusterIds_nodup`, and Kish `DEFF = 1 + (m-1)*rho`; blocks over-budget (`ATK-05`) and quadruplicated clusters (`DEFF = 4.0`, `BUG3`/`ATK-06`).
+4. **`ST4` Subgroups & Thin Support:** Enforces `w_cand = w_base`, per-stratum non-regression, `NaN`/`Inf` isolation (`ATK-07`), and `n < 5` null display (`ATK-10`); rejects Simpson shift (`0.50 -> 0.70`, `BUG4a`/`ATK-08`) and masked regression (`ATK-09`).
+5. **`ST5` Datamarked Provenance (`arXiv:2612.00409`):** Enforces explicit datamark boundaries and grounded citations; holds **`0/20` verdict flips** on SciFact packets vs. **`20/20` naive flips** (`BUG4b`/`ATK-11`).
 
----
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/bench-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="assets/bench-light.svg">
+    <img alt="StatCert v1.0.0 Sealed CPU Benchmarks and Cohort Verification" src="assets/bench-light.svg" width="100%">
+  </picture>
+</p>
 
-## Quick Start
+## Verified Release Metrics (`v1.0.0`, `0 B` GPU)
 
-```powershell
-# 1. Install Python dependencies (uv)
+| Gate | Verified Outcome | Source |
+| :--- | :--- | :--- |
+| **Lean `4.37.0` Tower** | **71 pos / 60 pub theorems** (`42` zero-axiom, `17` `[propext]`, `1` `[propext, Quot.sound]`; `0` Mathlib/`Classical.choice`/`sorryAx`/`native_decide`/`bv_decide`/`grind`) | [VerifyAxioms.lean](lean/VerifyAxioms.lean) |
+| **5-Kernel + Palomar** | **5/5 kernels** (`con-leche`, `con-ron`, `lean-kernel-challenge`, `leanchecker-paranoid`, `nanoda_bin`), `palomar_ready=true`, `26` Challenge | [formalization.yaml](formalization.yaml) |
+| **Neg & Z3+SymPy** | **10/10** Lean neg controls (`rc=1`) · **17/17** Z3 (`0` `z3.unknown`) + **10/10** SymPy `Rational` Simon | [verify_statcert_z3.py](proofs/symbolic/verify_statcert_z3.py) |
+| **3-Way Parity** | **24/24** Lean↔Py · **21/21** Lean↔C++20 · **3/3** Simon exact · **`0.0`-ULP**, 3-way SHA-256 lock | [golden_vectors.json](artifacts/golden_vectors.json) |
+| **Cohort A (Studies)** | **24/24** protocols (**10/10** Simon 1989 Table 1) · **0/20** ST5 datamarked flips vs **20/20** naive | [phase1_report.json](artifacts/phase1_report.json) |
+| **Zen 5 Bootstrap** | **5k (256 cl):** **`0.765 ms`** (`798.1x` Py, `1.42x` Sc) · **50k (51.2M):** **`25.56 ms`** (`2,002.91 M`/s, `1.52x`, `0.0`-ULP) | [statcert_avx512.cpp](csrc/statcert_avx512.cpp) |
+| **Zen 5 Ville/e-LOND** | **128×4,096 (524k):** **`0.0965 ms`** AVX-512F (**`395.5x`** Py `38.161 ms`, **`11.11x`** Sc `1.072 ms`, `0.0`-ULP) | [statcert_avx512.cpp](csrc/statcert_avx512.cpp) |
+| **Channel-1 Audit** | Read-only (`?mode=ro&immutable=1`, `0` writes): `63` EV rows (`60` res, Brier `0.141`) + **15/15** manifests | [phase1_report.json](artifacts/phase1_report.json) |
+| **Red-Team Matrix** | **12/12** attacks (`ATK-01..12`, `BUG1`–`BUG4b` + SHA-256 tamper) blocked fail-closed | [run_all_cohorts.py](bench/run_all_cohorts.py) |
+
+## Quickstart & Sequential Verification (`0 B` GPU, `concurrency = 1`)
+
+```bash
+export CUDA_VISIBLE_DEVICES=-1
+sha256sum -c SHA256SUMS.txt
 uv sync --extra dev
-
-# 2. Build the zero-dependency C++20/AVX-512 DLL (Windows VS 2022 BuildTools)
-pwsh -NoLogo -NoProfile -NonInteractive -File csrc/build_avx512.ps1
-
-# 3. Verify 3-way golden parity, Simon (1989) table, Z3 proofs, and pytest suite
 uv run --no-sync statcert verify-golden
 uv run --no-sync statcert simon-table
-uv run --no-sync python proofs/symbolic/verify_statcert_z3.py
-uv run --no-sync python -m pytest -v
-
-# 4. Run sequential Lean 4.37.0 proof build, axiom audit, and golden vector emitter
 lake -d lean build
-Push-Location lean
-lake env lean -D warningAsError=true -D warn.sorry=true VerifyAxioms.lean
-lake env lean -D warningAsError=true -D warn.sorry=true --run EmitGoldenVectors.lean
-Pop-Location
+(cd lean && lake env lean -D warningAsError=true -D warn.sorry=true VerifyAxioms.lean)
+(cd lean && lake env lean -D warningAsError=true -D warn.sorry=true --run EmitGoldenVectors.lean)
+uv run --no-sync python proofs/symbolic/verify_statcert_z3.py
+uv run --no-sync pytest -v && uv run --no-sync ruff check && uv run --no-sync ty check
 ```
 
-### Drop-in Law 5A1 Python API
+## Licensing & AI Assistance
 
-```python
-from statcert import certify_study_protocol, verify_anytime_evalues, audit_claim_provenance
-
-report = certify_study_protocol({
-    "study_id": "phase2_eval",
-    "actions": [
-        {"op": "train_on", "role": "train"},
-        {"op": "tune_on", "role": "dev"},
-        {"op": "eval_blind_holdout", "role": "blind_holdout"},
-    ],
-    "claimed_tier": "empirically_measured",
-    "premise_tiers": ["formally_proved", "empirically_measured"],
-})
-assert report.certified
-```
-
----
-
-## Licensing, Attribution & Disclaimer
-
-- **Author:** Jordan D. Endres (ORCID [`0009-0007-1081-324X`](https://orcid.org/0009-0007-1081-324X)).
-- **Licenses:** Dual-licensed — source code (`src/`, `csrc/`, `bench/`, `tests/`, `proofs/symbolic/`) under [MIT](LICENSE); formal Lean proofs (`lean/`) and golden vectors/artifacts (`artifacts/golden_vectors.json`) dedicated to the public domain under [CC0-1.0](LICENSE-DATA-CC0).
-- **AI Assistance:** Developed with AI assistance (Gemini 4 Neon xHigh); all formal theorems, symbolic proofs, native kernels, and benchmarks were independently machine-verified by the Lean `4.37.0` kernel, Palomar multi-kernel checkers, Z3, SymPy, and automated test suites.
-- **Non-Affiliation Disclaimer:** This project is an independent open-source research effort by Jordan D. Endres and is not affiliated with, endorsed by, or sponsored by Google LLC, Google DeepMind, Alphabet Inc., Springer Nature, or Nature Portfolio.
+- **AI Assistance:** Assisted by **Gemini 4 Neon xHigh**; all theorems, certificates, native kernels, and numerical artifacts are machine-checked via Lean `4.37.0`, 5 proof kernels, Z3, SymPy, and `pytest`.
+- **Hybrid Licensing:** Code under **[MIT](LICENSE)**; Lean proofs, golden vectors, and sealed artifacts under **[CC0-1.0](LICENSE-DATA-CC0)**; technical report (`paper/`) under **[CC-BY-4.0](LICENSE-DOCS-CC-BY-4.0)**. Manifest: [SHA256SUMS.txt](SHA256SUMS.txt) · Metadata: [CITATION.cff](CITATION.cff), [codemeta.json](codemeta.json).

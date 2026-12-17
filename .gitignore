@@ -30,3 +30,14 @@ artifacts/build/*.pdb
 *.tmp
 *.bak
 out/
+
+# Compiled LaTeX preprint & build intermediates (rebuild via tectonic -X compile paper/main.tex)
+paper/*.pdf
+paper/*.aux
+paper/*.bbl
+paper/*.blg
+paper/*.log
+paper/*.out
+paper/*.toc
+paper/*.xdv
+

@@ -1,0 +1,296 @@
+% SPDX-License-Identifier: CC-BY-4.0
+\documentclass[9pt,letterpaper]{article}
+\usepackage[nature]{jdendres-report}
+\usepackage{tikz}
+
+\jdCategory{PROOF-CARRYING STUDY-DESIGN TYPES \& SOURCE-EXCLUSION CERTIFICATION}
+\jdVersion{v1.0.0}
+\jdDate{December 17, 2026}
+\jdRunningTitle{StatCert: Proof-Carrying Study-Design Types, Ville/e-LOND \& Datamarked Claim Certifier}
+\jdRepo{https://github.com/inSeas0n/statcert-frontier}{github.com/inSeas0n/statcert-frontier}
+\jdWeb{https://jordanendres.com}{jordanendres.com}
+\jdVerify{71 Pos / 60 Pub Theorems $\cdot$ 5/5 Kernels $\cdot$ 10/10 Neg}
+\jdLicense{MIT / CC0-1.0 / CC-BY-4.0}
+\jdMetric{24/24 0.0-ULP Parity $\cdot$ 798.1$\times$ Zen 5 AVX-512F}
+\jdTitle{StatCert: Proof-Carrying Study-Design Types, Blind-Holdout Linearity, Anytime-Valid Ville/e-LOND Soundness, and Datamarked Source-Exclusion Certification}
+
+\jdSummary{Empirical evaluation harnesses, clinical Phase~II study designs, and automated claim-verification pipelines fail silently along five orthogonal methodological cracks: adaptive double-peeking or training taint on blind holdouts (\texttt{BUG1}), fixed-horizon optional stopping ($39/400 = 0.0975 > 0.05$ at $\alpha=0.05$) or running-max wealth substitution (\texttt{BUG2}), over-budget alpha spending and cluster pseudoreplication inflating Kish design effect ($\mathrm{DEFF}=4.0$, \texttt{BUG3}), Simpson denominator shifts ($0.50 \to 0.70$ while every stratum regresses) and masked subgroup regressions (\texttt{BUG4a}), and procedural ``exclude this source'' prompt injections flipping unfiltered claim verdicts (\texttt{BUG4b}). Here we present \textbf{StatCert} (\texttt{v1.0.0}), a strictly CPU-only (\texttt{0~B} GPU) proof-carrying study-design and claim certifier uniting five formal laws (\texttt{ST1}--\texttt{ST5}) with \textbf{24/24} bit-exact (\texttt{0.0}-ULP) 3-way semantic parity across \textbf{Pure-\texttt{Init} Lean~4.37.0}, \textbf{Z3 + exact rational SymPy}, and a zero-dependency zero-FMA \textbf{C++20/\texttt{AVX-512F}} native engine. Across six Pure-\texttt{Init} Lean modules (\texttt{0} Mathlib, \texttt{0} \texttt{Classical.choice}, \texttt{0} \texttt{sorryAx}, \texttt{0} \texttt{native\_decide}), \textbf{71 positive theorems} (\textbf{60} public: \texttt{42} zero-axiom, \texttt{17} \texttt{[propext]}, \texttt{1} \texttt{[propext, Quot.sound]}) pass \textbf{5/5} independent paranoid and Palomar proof kernels alongside \textbf{10/10} failing negative controls (\texttt{rc=1}) and \textbf{17/17} \texttt{Z3} + \textbf{10/10} \texttt{SymPy} rational checks (\texttt{0} \texttt{z3.unknown}). Sealed CPU evaluations certify \textbf{24/24} structured study protocols (including \textbf{10/10} Simon~1989 Table~1 designs), hold \textbf{0/20} datamarked verdict flips on SciFact packets versus \textbf{20/20} naive flips, achieve \textbf{0.765~ms} (\textbf{798.1$\times$} vs.\ Python) on 5,000-rep paired cluster-bootstrap, \textbf{2,002.91~M cluster draws/s} at 50,000 reps, and \textbf{0.0965~ms} (\textbf{395.5$\times$} vs.\ Python, \textbf{11.11$\times$} vs.\ scalar) on 524,288 Ville/e-LOND factors, audit live \texttt{ev\_calibration.sqlite} (\texttt{63} rows) and \textbf{15/15} sibling manifests read-only (\texttt{0} writes), and block \textbf{12/12} adversarial red-team exploits fail-closed.}
+
+\begin{document}
+\jdMakeTitle
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{assets/fig1_statcert_hybrid.pdf}
+\jdcaptiontwo{StatCert five-law formal architecture, Zen~5 \texttt{AVX-512F} throughput, and Cohort~A/C plus Channel-1 read-only audits.}{\textbf{a}, Unified five-law proof tower spanning linear blind-holdout conservation and epistemic-tier typing (\texttt{ST1}), finite-space Ville optional-stopping and exact Simon~1989 two-stage designs (\texttt{ST2}), weighted e-LOND spending and constructive cluster deduplication (\texttt{ST3}), matched-denominator subgroup non-regression and thin-support isolation (\texttt{ST4}), and datamarked provenance non-interference (\texttt{ST5}), locked by \textbf{24/24} 3-way golden parity (\texttt{0.0}-ULP) across Pure-\texttt{Init} Lean~4.37.0 (\texttt{5/5} kernels), \texttt{Z3/SymPy}, and zero-FMA C++20/\texttt{AVX-512F}. \textbf{b}, Quiescent Ryzen~7 9800X3D Zen~5 \texttt{AVX-512F} speedups: \textbf{0.765~ms} (\textbf{798.1$\times$} vs.\ Python, \textbf{1.42$\times$} vs.\ scalar) on 5k paired cluster-bootstrap (\texttt{256} clusters; \textbf{25.56~ms} / \textbf{2.00~B draws/s} at 50k reps) and \textbf{0.0965~ms} (\textbf{395.5$\times$} vs.\ Python, \textbf{11.11$\times$} vs.\ scalar) on 524,288 batched Ville/e-LOND factors. \textbf{c}, Cohort~A certifies \textbf{24/24} protocols (\textbf{10/10} Simon~1989) and holds \textbf{0/20} datamarked SciFact flips vs.\ \textbf{20/20} naive flips; Cohort~C blocks \textbf{12/12} attacks fail-closed; Channel-1 audits \texttt{ev\_calibration.sqlite} (\texttt{63} rows, overall Brier \texttt{0.141}) and \textbf{15/15} Constellation manifests with \texttt{0} writes.}
+\label{fig:hero}
+\end{figure*}
+
+% ============================================================================
+\section{Introduction: Five Soundness Cracks in Empirical Evaluation}
+\label{sec:intro}
+% ============================================================================
+
+Formalizing statistical study protocols as typed proof obligations~\cite{manathunga2026statclaim} and shielding scientific claim verification against procedural prompt injection~\cite{zhou2026datamarking} have recently emerged as parallel frontiers. In production AI evaluation harnesses and Phase~II clinical analysis pipelines, however, verifying only isolated formulas leaves five recurring methodological failure modes unguarded across the pipeline boundary:
+
+\begin{enumerate}
+  \item \textbf{\texttt{BUG1} (Blind-Holdout Double-Peeking \& Taint, \texttt{ST1}):} Re-evaluating a blind holdout after dev-set tuning (\texttt{uses=2}) or touching holdout rows during training silently invalidates nominal generalization bounds, while citing an empirical premise as a formally proved claim violates epistemic-tier monotonicity.
+  \item \textbf{\texttt{BUG2} (Optional Stopping \& Running-Max Wealth, \texttt{ST2}):} Peeking twice at a fixed-horizon $\alpha = 0.05$ test inflates Type-I familywise error rate to $1 - (19/20)^2 = 39/400 = 0.0975 > 0.05$ (\texttt{BUG2a}). Substituting running-maximum wealth $\max_{s \le t} W_s$ for live martingale wealth $W_t$ breaks the supermartingale invariant ($\mathbb{E}[\max W] = 2 > 1$ on a doubling game, \texttt{BUG2b}), whereas finite-space Ville e-processes~\cite{ville1939etude,ramdas2023game} and exact rational Simon two-stage boundaries~\cite{simon1989optimal} remain sound.
+  \item \textbf{\texttt{BUG3} (Alpha Over-Spending \& Cluster Pseudoreplication, \texttt{ST3}):} Spending weights with $\sum_i \gamma_i > 1$ invalidate weighted e-Bonferroni / e-LOND error control~\cite{xu2024online}. Simultaneously, duplicating each evaluation cluster $m=4$ times with intracluster correlation $\rho=1$ inflates Kish's design effect~\cite{kish1965survey} to $\mathrm{DEFF} = 1 + (m-1)\rho = 4.0$, fabricating spurious narrow confidence intervals unless cluster IDs are constructively deduplicated.
+  \item \textbf{\texttt{BUG4a} (Simpson Denominator Shift \& Masked Regression, \texttt{ST4}):} Shifting stratum weights between baseline and candidate allows aggregate scores to climb from $0.50$ to $0.70$ even as every individual subgroup regresses~\cite{simpson1951interpretation}. Without a matched-denominator non-regression gate, \texttt{NaN}/\texttt{Inf} isolation, and thin-support ($n < 5$) null-display discipline that retains full denominator mass, masked regressions ($0.58 \to 0.64$) slip into release claims.
+  \item \textbf{\texttt{BUG4b} (Procedural Source-Exclusion Injection, \texttt{ST5}):} As demonstrated on SciFact claims~\cite{zhou2026datamarking}, a single adversarial procedural note instructing a verifier to exclude a supporting source flips unfiltered claim verdicts unless trusted evidence spans are structurally isolated from untrusted procedural text via provenance datamarking.
+\end{enumerate}
+
+\textbf{StatCert} (\texttt{v1.0.0}) closes all five cracks inside a single strictly CPU-only (\texttt{0~B} GPU) proof-carrying study-design and claim certifier. Its core architectural guarantee is \emph{zero-TCB 3-way semantic fidelity}: every executable rule proven in a six-module Pure-\texttt{Init} Lean~4.37.0 kernel tower (\textbf{71 positive / 60 public theorems}, \textbf{5/5} independent kernels, \textbf{10/10} failing negative controls) emits cryptographic golden vectors (\texttt{24} vectors, \texttt{SHA-256}-pinned) cross-verified identically against an independent \texttt{Z3 + SymPy Rational} symbolic verifier (\textbf{17} \texttt{Z3} + \textbf{10} \texttt{SymPy} checks) and a zero-dependency zero-FMA C++20/\texttt{AVX-512F} native engine achieving \textbf{0.0}-ULP IEEE-754 bit-exact parity.
+
+% ============================================================================
+\section{Pure-\texttt{Init} Lean~4.37.0 Tower \& Five-Kernel Palomar Audit}
+\label{sec:lean}
+% ============================================================================
+
+To eliminate heavy library dependencies and trusted-codebase drift, the entire proof tower in \texttt{lean/StatCert/} builds directly on Lean~4.37.0 \texttt{Init}~\cite{demoura2021lean4} with \texttt{0} Mathlib imports, \texttt{0} \texttt{Classical.choice}, \texttt{0} \texttt{sorryAx}, \texttt{0} \texttt{native\_decide}, \texttt{0} \texttt{Lean.ofReduceBool}, \texttt{0} \texttt{bv\_decide}, and \texttt{0} \texttt{grind}. Table~\ref{tab:lean_tower} summarizes all six modules audited by \texttt{lean/VerifyAxioms.lean} under \texttt{-D warningAsError=true -D warn.sorry=true}.
+
+\begin{table*}[!tb]
+\centering
+\renewcommand{\arraystretch}{1.12}
+\caption{Pure-\texttt{Init} Lean~4.37.0 Six-Module Formalization Tower (\texttt{lean/VerifyAxioms.lean}, \texttt{formalization.yaml}). All \texttt{60} public theorems (\texttt{71} total positive across \texttt{10} files) depend strictly on \texttt{$\subseteq$\{propext, Quot.sound\}} with \texttt{0} Mathlib and \texttt{0} \texttt{Classical.choice}, passing \texttt{5/5} independent proof kernels.}
+\label{tab:lean_tower}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llcl@{}}
+\toprule
+\jdheadrow
+\textbf{Module (\texttt{lean/StatCert/})} & \textbf{Law} & \textbf{Pub. Thms} & \textbf{Key Certified Invariants \& Constructive Refutations} \\
+\midrule
+\texttt{StudyDesignIR.lean} & \texttt{ST1} & 15 & Linear \texttt{HoldoutToken} conservation (\texttt{uses $\le$ 1}, \texttt{taint=false}), \texttt{EpistemicTier} preorder, \texttt{BUG1} \& \texttt{ATK-02} \\
+\texttt{VilleAndSimon.lean} & \texttt{ST2} & 10 & Finite-space Ville bound, martingale \& optional-stopping closure, exact Simon~1989 Type-I/power, \texttt{BUG2a}/\texttt{BUG2b} \\
+\texttt{MultipleTestingAndCluster.lean} & \texttt{ST3} & 11 & Weighted e-Bonferroni / e-LOND spending ($\sum\gamma_i \le 1$), Kish $\mathrm{DEFF}=1+(m-1)\rho$, \texttt{dedupClusterIds\_nodup}, \texttt{BUG3} \\
+\texttt{SubgroupAndDenominator.lean} & \texttt{ST4} & 8 & Matched-denominator non-regression, Simpson shift refutation (\texttt{BUG4a}), thin-support $n<5$ null display, \texttt{NaN} isolation \\
+\texttt{SourceExclusionDatamarking.lean} & \texttt{ST5} & 8 & Append/interleave provenance non-interference, grounded trusted citations, \texttt{BUG4b} injection flip \& missing boundary \\
+\texttt{GoldenAndChallenge.lean} & \texttt{All} & 8 & Joint 5-law inhabitation, unified certifier soundness, golden refutation witnesses (\texttt{BUG1}--\texttt{BUG4b}, \texttt{ATK-04}/\texttt{ATK-07}) \\
+\midrule
+\textbf{Total Audited Tower} & \textbf{\texttt{ST1}--\texttt{ST5}} & \textbf{60 (71 pos)} & \textbf{42 zero-axiom + 17 \texttt{[propext]} + 1 \texttt{[propext, Quot.sound]}} $\cdot$ \textbf{10/10} neg (\texttt{rc=1}) $\cdot$ \textbf{5/5} kernels (\texttt{26} Challenge) \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+\subsection{Core Formal Theorems Across \texttt{ST1}--\texttt{ST5}}
+
+\paragraph{\texttt{ST1}: Linear Blind-Holdout Conservation \& Epistemic Tiers.}
+\texttt{StudyDesignIR.lean} models study workflows as lists of typed \texttt{ProtocolAction} steps over an explicit linear \texttt{HoldoutToken} carrying \texttt{budget}, \texttt{uses}, \texttt{sealed}, and \texttt{trainTaint}. Theorem \texttt{st1\_\allowbreak linear\_\allowbreak holdout\_\allowbreak soundness} proves an exact biconditional: a protocol passes iff \texttt{countHoldoutEvals acts $\le$ 1} and \texttt{hasHoldoutTaint acts = false}. A single blind evaluation exhausts the budget (\texttt{single\_\allowbreak eval\_\allowbreak consumes\_\allowbreak budget}), while \texttt{bug1\_\allowbreak double\_\allowbreak peek\_\allowbreak refuted} and \texttt{atk02\_\allowbreak holdout\_\allowbreak taint\_\allowbreak refuted} constructively refute two-peek and holdout-taint protocols. Epistemic tiers form a partial order (\texttt{epistemicTier\_\allowbreak le\_\allowbreak refl}/\texttt{trans}/\texttt{antisymm}), and \texttt{st1\_\allowbreak epistemic\_\allowbreak tier\_\allowbreak monotonicity} guarantees no claim exceeds the rank of any premise (\texttt{tier\_\allowbreak escalation\_\allowbreak cited\_\allowbreak to\_\allowbreak proved\_\allowbreak impossible}).
+
+\paragraph{\texttt{ST2}: Finite-Space Ville Inequality \& Exact Simon~1989 Binomials.}
+Clearing rational denominators into exact natural-number weights, \texttt{VilleAndSimon.lean} proves finite-space Ville soundness (\texttt{st2\_\allowbreak ville\_\allowbreak anytime\_\allowbreak valid\_\allowbreak soundness}): whenever $\sum_{\omega \in \Omega} p(\omega) M(\omega) \le D \cdot S$ for scale $S>0$, the rejection mass at threshold $1/\alpha = \alpha_D / \alpha_N$ satisfies $\alpha_D \cdot \mathrm{rejectMass} \le \alpha_N \cdot D$. Theorems \texttt{martingale\_\allowbreak product\_\allowbreak closure} and \texttt{optional\_\allowbreak stopping\_\allowbreak closure} prove closure under sequential conditional e-values and arbitrary stopping predicates. Exact binomial evaluation certifies Simon~(1989) Type-I error and power (\texttt{st2\_\allowbreak simon\_\allowbreak typeI\_\allowbreak sound}, \texttt{st2\_\allowbreak simon\_\allowbreak power\_\allowbreak sound}, \texttt{simon1989\_\allowbreak optimal\_\allowbreak p05\_\allowbreak p25\_\allowbreak certified}), while \texttt{bug2\_\allowbreak two\_\allowbreak look\_\allowbreak optional\_\allowbreak stopping\_\allowbreak fwer} proves $39/400 > 1/20$ and \texttt{bug2\_\allowbreak running\_\allowbreak max\_\allowbreak breaks\_\allowbreak evalue} proves running-max wealth doubles the expectation ($8 > 4$ over 4 uniform outcomes).
+
+\paragraph{\texttt{ST3}: Weighted e-LOND Spending \& Cluster-ID Deduplication.}
+\texttt{MultipleTestingAndCluster.lean} proves \texttt{st3\_\allowbreak elond\_\allowbreak fwer\_\allowbreak soundness}: for any list of arms with spending weights $\sum_i \gamma_i \le G$ and per-arm rejection mass bounded by $\alpha \cdot (\gamma_i/G)$, total rejection mass stays bounded by $\alpha$, whereas \texttt{atk05\_\allowbreak overbudget\_\allowbreak alpha\_\allowbreak spending\_\allowbreak refuted} rejects overspending. On clustered observations, exact numerator arithmetic $\mathrm{deffNum}(m, \rho_N, \rho_D) = \rho_D + (m-1)\rho_N$ proves $\mathrm{DEFF}=1$ when $m=1$ (\texttt{st3\_\allowbreak deff\_\allowbreak deduplicated\_\allowbreak eq\_\allowbreak one}), $\mathrm{DEFF}>1$ for any duplication $m\ge 2, \rho>0$, and $\mathrm{DEFF}=4$ for quadruplicated rows (\texttt{bug3\_\allowbreak cluster\_\allowbreak pseudoreplication\_\allowbreak refuted}), paired with constructive list deduplication (\texttt{dedupClusterIds\_\allowbreak nodup}).
+
+\paragraph{\texttt{ST4}: Matched-Denominator Subgroups, Thin Support \& \texttt{NaN} Isolation.}
+\texttt{SubgroupAndDenominator.lean} proves \texttt{st4\_\allowbreak matched\_\allowbreak denominator\_\allowbreak nonregression}: equal stratum weights plus per-stratum non-regression imply aggregate non-regression, whereas \texttt{bug4a\_\allowbreak simpson\_\allowbreak denominator\_\allowbreak shift\_\allowbreak refuted} constructs weights $[1,4] \to [4,1]$ with regressing stratum rates $[9,4] \to [8,3]$ whose naive aggregate jumps $25 \to 35$ ($0.50 \to 0.70$). Thin-support strata ($0 < n < 5$) strictly display \texttt{none} while strictly increasing total denominator mass (\texttt{st4\_\allowbreak thin\_\allowbreak support\_\allowbreak kept\_\allowbreak in\_\allowbreak total\_\allowbreak denominator}), and \texttt{st4\_\allowbreak nan\_\allowbreak isolation\_\allowbreak sound} enforces zero non-finite contamination.
+
+\paragraph{\texttt{ST5}: Datamarked Provenance Non-Interference.}
+\texttt{Source\allowbreak Exclusion\allowbreak Datamarking.\allowbreak lean} partitions spans into \texttt{trusted\allowbreak Evidence}, \texttt{excluded\allowbreak Procedural}, and \texttt{untrusted\allowbreak Note}. Theorems \texttt{st5\_\allowbreak datamarking\_\allowbreak noninterference\_\allowbreak append} and \texttt{st5\_\allowbreak datamarking\_\allowbreak noninterference\_\allowbreak interleave} prove exact invariance of both claim verdicts and grounded citations under arbitrary appended or interleaved procedural injections, \texttt{st5\_\allowbreak verdict\_\allowbreak grounded\_\allowbreak in\_\allowbreak trusted} proves every positive verdict cites a non-empty subset of supporting trusted spans, and \texttt{bug4b\_\allowbreak unfiltered\_\allowbreak injection\_\allowbreak flip\_\allowbreak refuted} proves an unfiltered baseline flips under a single exclude directive. Finally, \texttt{GoldenAndChallenge.lean} proves joint inhabitation (\texttt{all\_\allowbreak five\_\allowbreak laws\_\allowbreak jointly\_\allowbreak inhabited}) and unified soundness (\texttt{unified\_\allowbreak certifier\_\allowbreak sound}).
+
+\paragraph{Five-Kernel Palomar Audit \& Negative Controls.}
+All \texttt{26} headline theorems in \texttt{lean/Challenge.lean} carry strict \texttt{\#guard\_msgs} axiom pins (\texttt{comparator\_\allowbreak hash} = \texttt{76fdc006\allowbreak 77c7c1fc\allowbreak 605fcdd3\allowbreak b4d33725\allowbreak cea012b8\allowbreak cd13f07c\allowbreak 5e8359f3\allowbreak 64587cd6}) and pass \textbf{5/5} independent kernels (\texttt{con-leche}, \texttt{con-ron}, \texttt{lean-kernel-challenge}, \texttt{leanchecker-paranoid}, \texttt{nanoda\_bin}, \texttt{palomar\_\allowbreak ready=true}). Ten adversarial negative-control files (\texttt{lean/neg/\allowbreak neg\_01.lean}--\texttt{neg\_10.lean}) attempting to prove false holdout safety, unsound 2-look FWER, running-max validity, Simpson shifts, or un-datamarked immunity all fail genuine kernel elaboration (\texttt{10/10}, \texttt{rc=1}).
+
+% ============================================================================
+\section{Three-Way Semantic Fidelity \& Zero-FMA AVX-512F Engine}
+\label{sec:parity}
+% ============================================================================
+
+Formal kernel theorems alone cannot prevent translation drift between a proof assistant, an SMT solver, and production SIMD silicon. Figure~\ref{fig:pipeline} shows \texttt{StatCert}'s 3-way semantic-fidelity lock and 12-attack fail-closed audit boundary.
+
+\begin{figure*}[!tb]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[x=1cm,y=1cm,>=stealth,font=\sffamily\footnotesize]
+  % Stage 1: Lean Golden Emitter
+  \draw[rounded corners=3pt,draw=GRBlue,fill=GRBlueSoft,line width=0.85pt]
+    (0.0,1.42) rectangle (3.65,3.30);
+  \node[align=center,text=GRInk] at (1.825,2.85) {\textbf{1. Pure-\texttt{Init} Lean 4.37.0}\\ \textbf{\texttt{EmitGoldenVectors.lean}}};
+  \node[align=center,text=GRSlate] at (1.825,1.98) {71 pos / 60 pub $\cdot$ 5/5 kernels\\Emits 24 golden vectors\\\texttt{SHA-256 = c8cdb1a8...}};
+
+  % Stage 2: Z3 + SymPy Rational
+  \draw[rounded corners=3pt,draw=AGVioletInk,fill=AGVioletSoft,line width=0.85pt]
+    (4.35,1.42) rectangle (8.05,3.30);
+  \node[align=center,text=GRInk] at (6.20,2.85) {\textbf{2. \texttt{Z3} + \texttt{SymPy} Rational}\\ \textbf{\texttt{verify\_statcert\_z3.py}}};
+  \node[align=center,text=GRSlate] at (6.20,1.98) {17/17 Z3 $\cdot$ 0 \texttt{unknown}\\10/10 exact Simon \texttt{Rational}\\SAT anti-vacuity + UNSAT};
+
+  % Stage 3: C++20 / AVX-512F Native DLL
+  \draw[rounded corners=3pt,draw=GRGreen,fill=AGGreenSoft,line width=0.85pt]
+    (8.75,1.42) rectangle (12.45,3.30);
+  \node[align=center,text=GRInk] at (10.60,2.85) {\textbf{3. Zero-FMA \texttt{C++20/AVX-512F}}\\ \textbf{\texttt{statcert\_avx512.cpp}}};
+  \node[align=center,text=GRSlate] at (10.60,1.98) {798.1$\times$ 5k boot $\cdot$ 2.00 B/s\\395.5$\times$ / 11.11$\times$ Ville (524k)\\0.0-ULP vs Scalar \& Py};
+
+  % Stage 4: Fail-Closed Red-Team Gate
+  \draw[rounded corners=3pt,draw=AGGoldInk,fill=AGGoldSoft,line width=0.90pt]
+    (13.15,1.42) rectangle (16.75,3.30);
+  \node[align=center,text=GRInk] at (14.95,2.85) {\textbf{4. Fail-Closed Red-Team}\\ \textbf{Cohort C (\texttt{ATK-01..12})}};
+  \node[align=center,text=GRSlate] at (14.95,1.98) {12/12 exploits rejected\\0/20 SciFact ST5 flips\\Read-only Channel-1 audit};
+
+  % Connectors between top stages
+  \draw[<->,line width=0.95pt,color=GRBlueDeep] (3.65,2.36) -- (4.35,2.36);
+  \draw[<->,line width=0.95pt,color=AGVioletInk] (8.05,2.36) -- (8.75,2.36);
+  \draw[->,line width=0.95pt,color=GRGreen] (12.45,2.36) -- (13.15,2.36);
+
+  % Golden Parity Bus
+  \draw[rounded corners=2.5pt,draw=GRBlueDeep,fill=GRPill,line width=0.7pt]
+    (0.0,0.34) rectangle (12.45,1.16);
+  \node[align=center,text=GRInk,font=\sffamily\scriptsize] at (6.225,0.75)
+    {\textbf{3-Way Golden Parity Bus (\texttt{24/24} Lean$\leftrightarrow$Py, \texttt{21/21} Lean$\leftrightarrow$C++20, \texttt{3/3} Simon Exact, \texttt{0} Drift)}\\ \texttt{4} ST1 $\cdot$ \texttt{4} ST2 Ville $\cdot$ \texttt{3} ST2 Simon $\cdot$ \texttt{4} ST3 e-LOND/DEFF $\cdot$ \texttt{5} ST4 Subgroup/NaN $\cdot$ \texttt{4} ST5 Datamark};
+  \draw[->,dashed,line width=0.75pt,color=GRSlate] (1.825,1.42) -- (1.825,1.16);
+  \draw[->,dashed,line width=0.75pt,color=GRSlate] (6.20,1.42) -- (6.20,1.16);
+  \draw[->,dashed,line width=0.75pt,color=GRSlate] (10.60,1.42) -- (10.60,1.16);
+
+  % Attack Strip under Stage 4
+  \draw[rounded corners=2.5pt,draw=AGGoldInk,fill=GRPill,line width=0.7pt]
+    (13.15,0.34) rectangle (16.75,1.16);
+  \node[align=center,text=GRSlate,font=\sffamily\scriptsize] at (14.95,0.75)
+    {\texttt{BUG1}--\texttt{BUG4b} + SHA-256\\ \textbf{100\% Blocked Fail-Closed}};
+  \draw[->,dashed,line width=0.75pt,color=AGGoldInk] (14.95,1.42) -- (14.95,1.16);
+
+  % Bottom Epistemic Wall Bar
+  \draw[rounded corners=2pt,draw=GRBorder,fill=GRBlueSoft,line width=0.55pt]
+    (0.0,-0.34) rectangle (16.75,0.16);
+  \node[align=center,text=GRSlate,font=\sffamily\scriptsize] at (8.375,-0.09)
+    {\textbf{Epistemic Walls:} Strictly \texttt{0~B} GPU (\texttt{CUDA\_VISIBLE\_DEVICES=-1}) \textperiodcentered\ Sequential \texttt{concurrency=1} \textperiodcentered\ Zero-FMA \texttt{-ffp-contract=off} \textperiodcentered\ \texttt{0} Channel-1 Writes};
+\end{tikzpicture}}
+\caption{Three-way semantic-fidelity lock and 12-attack fail-closed red-team pipeline of \texttt{StatCert v1.0.0}. Pure-\texttt{Init} Lean~4.37.0 (\texttt{EmitGoldenVectors.lean}) emits \texttt{24} cryptographic golden vectors verified identically against \texttt{Z3/SymPy} rational solvers and both \texttt{AVX-512F} and scalar paths of \texttt{csrc/statcert\_avx512.cpp} before reaching the \texttt{ATK-01..ATK-12} fail-closed gate.}
+\label{fig:pipeline}
+\end{figure*}
+
+\paragraph{Cryptographic Golden-Vector Lock (\texttt{24/24}, \texttt{0} Mismatches).}
+Running \texttt{EmitGoldenVectors.lean} inside Lean~4.37.0 deterministically emits \texttt{artifacts/golden\_vectors.json} pinned to \texttt{SHA-256 = c8cdb1a8\allowbreak ac475325\allowbreak d72fa9ff\allowbreak 698378a7\allowbreak a2bd9872\allowbreak f9c5fff9\allowbreak 12df5538\allowbreak 991aa34f} across \texttt{24} vectors (\texttt{4}~\texttt{ST1}, \texttt{4}~\texttt{ST2} Ville/2-look, \texttt{3}~\texttt{ST2} exact Simon binomials, \texttt{4}~\texttt{ST3} e-LOND/cluster, \texttt{5}~\texttt{ST4} subgroup/thin-support/\texttt{NaN}, \texttt{4}~\texttt{ST5} datamarking). Executing \texttt{statcert verify-golden} confirms \textbf{24/24} Lean$\leftrightarrow$Python, \textbf{21/21} Lean$\leftrightarrow$C++20/\texttt{AVX-512F}, and \textbf{3/3} arbitrary-precision Simon rational matches with \textbf{0} mismatches and identical 3-way \texttt{SHA-256} digests.
+
+\paragraph{Independent \texttt{Z3 + SymPy Rational} Verifier (\texttt{17 + 10}).}
+The symbolic suite \texttt{proofs/\allowbreak symbolic/\allowbreak verify\_\allowbreak statcert\_\allowbreak z3.py} encodes \texttt{ST1}--\texttt{ST5} in \texttt{Z3}~5.5.0~\cite{demoura2008z3} using both SAT anti-vacuity models and UNSAT negated proof obligations plus explicit SAT bug witnesses (\texttt{BUG1}, \texttt{BUG2a}, \texttt{BUG2b}, \texttt{BUG3}, \texttt{BUG4a}, \texttt{BUG4b}). All \textbf{17/17} \texttt{Z3} checks succeed with \textbf{0} \texttt{z3.unknown} outcomes, alongside \textbf{10/10} exact \texttt{fractions.Fraction} $\leftrightarrow$ \texttt{SymPy}~1.14.0~\cite{meurer2017sympy} \texttt{Rational} Simon two-stage verifications (\texttt{9} valid designs plus \texttt{1} invalid Type-I control at $0.065136 > 0.05$).
+
+\paragraph{Zero-Dependency Zero-FMA C++20/\texttt{AVX-512F} Engine.}
+The native library \texttt{csrc/\allowbreak statcert\_\allowbreak avx512.cpp} implements deterministic SplitMix64 paired cluster-bootstrap resampling and batched Ville/e-LOND wealth trajectories using strict IEEE-754 zero-FMA compilation (\texttt{/fp:precise} on MSVC, \texttt{-ffp-contract=off} on GCC/Clang). Vectorized 512-bit \texttt{ZMM} lanes (\texttt{\_mm512\_\allowbreak add\_pd}, \texttt{\_mm512\_\allowbreak mul\_pd}, \texttt{\_mm512\_\allowbreak max\_pd}) evaluate \texttt{8} double-precision trajectories in lockstep with runtime CPUID dispatch and a bit-identical scalar fallback, eliminating cross-compiler rounding drift to \textbf{0.0}-ULP across AVX-512F, scalar C++20, and Python.
+
+% ============================================================================
+\section{Cohorts A, B \& C: Sealed CPU Verification \& Channel-1 Audits}
+\label{sec:bench}
+% ============================================================================
+
+All benchmarks and audits run strictly on CPU (\texttt{CUDA\_\allowbreak VISIBLE\_\allowbreak DEVICES=-1}, \texttt{0~B} GPU) via \texttt{bench/\allowbreak run\_\allowbreak all\_\allowbreak cohorts.py} and are archived verbatim in \texttt{artifacts/\allowbreak phase1\_\allowbreak report.json}.
+
+\subsection{Cohort~A: Structured Protocols, Simon~1989 Table~1 \& SciFact ST5}
+
+Cohort~A certifies \textbf{24/24} structured study protocols: \texttt{14} \texttt{ST1}--\texttt{ST5} protocols (\texttt{proto\_11}--\texttt{proto\_24}) spanning valid and adversarial study designs plus all \textbf{10/10} canonical Simon~(1989) Table~1 optimal and minimax Phase~II clinical designs at $\alpha = 0.05, \beta = 0.20$ (Table~\ref{tab:simon}), every entry verified with exact rational arithmetic and \texttt{100\%} \texttt{Fraction} $\leftrightarrow$ \texttt{SymPy Rational} parity. On \textbf{20/20} adversarial SciFact-style datamarking packets~\cite{zhou2026datamarking}, \texttt{StatCert ST5} achieves \textbf{0/20 verdict flips} and preserves \textbf{20/20 grounded citations}, whereas the naive unfiltered baseline suffers \textbf{20/20 verdict flips}.
+
+\begin{table*}[!tb]
+\centering
+\renewcommand{\arraystretch}{1.08}
+\caption{Cohort~A Exact Rational Certification of Simon~(1989) Table~1 Phase~II Clinical Designs ($\alpha=0.05$, $\beta=0.20$; \texttt{artifacts/phase1\_report.json}). Every design passes both exact \texttt{Fraction} and \texttt{SymPy Rational} binomial verification (\texttt{10/10} parity).}
+\label{tab:simon}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+\jdheadrow
+\textbf{Design ID} & \textbf{Type} & $(p_0, p_1)$ & $(r_1 / n_1,\; r / N)$ & \textbf{Exact Type-I ($\le 0.05$)} & \textbf{Exact Power ($\ge 0.80$)} & \textbf{SymPy Parity} & \textbf{Status} \\
+\midrule
+\texttt{simon\_05\_25\_optimal} & Optimal & $(0.05, 0.25)$ & $(0 / 9,\; 2 / 17)$ & \texttt{0.046605} & \texttt{0.812161} & Exact & \textbf{Certified} \\
+\texttt{simon\_05\_25\_minimax} & Minimax & $(0.05, 0.25)$ & $(0 / 12,\; 2 / 16)$ & \texttt{0.042678} & \texttt{0.801280} & Exact & \textbf{Certified} \\
+\texttt{simon\_10\_30\_optimal} & Optimal & $(0.10, 0.30)$ & $(1 / 10,\; 5 / 29)$ & \texttt{0.047086} & \texttt{0.805063} & Exact & \textbf{Certified} \\
+\texttt{simon\_10\_30\_minimax} & Minimax & $(0.10, 0.30)$ & $(1 / 15,\; 5 / 25)$ & \texttt{0.032809} & \texttt{0.801701} & Exact & \textbf{Certified} \\
+\texttt{simon\_20\_40\_optimal} & Optimal & $(0.20, 0.40)$ & $(3 / 13,\; 12 / 43)$ & \texttt{0.049581} & \texttt{0.800214} & Exact & \textbf{Certified} \\
+\texttt{simon\_20\_40\_minimax} & Minimax & $(0.20, 0.40)$ & $(4 / 18,\; 10 / 33)$ & \texttt{0.045830} & \texttt{0.801142} & Exact & \textbf{Certified} \\
+\texttt{simon\_30\_50\_optimal} & Optimal & $(0.30, 0.50)$ & $(5 / 15,\; 18 / 46)$ & \texttt{0.049865} & \texttt{0.803206} & Exact & \textbf{Certified} \\
+\texttt{simon\_30\_50\_minimax} & Minimax & $(0.30, 0.50)$ & $(6 / 19,\; 16 / 39)$ & \texttt{0.045499} & \texttt{0.803623} & Exact & \textbf{Certified} \\
+\texttt{simon\_40\_60\_optimal} & Optimal & $(0.40, 0.60)$ & $(7 / 16,\; 23 / 46)$ & \texttt{0.048594} & \texttt{0.800575} & Exact & \textbf{Certified} \\
+\texttt{simon\_40\_60\_minimax} & Minimax & $(0.40, 0.60)$ & $(17 / 34,\; 20 / 39)$ & \texttt{0.048989} & \texttt{0.802485} & Exact & \textbf{Certified} \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+\subsection{Cohort~B: Zen~5 AVX-512F Benchmarks \& Channel-1 Read-Only Audits}
+
+Table~\ref{tab:cohortb} reports quiescent Ryzen~7 9800X3D Zen~5 benchmarks (\texttt{0~B} GPU, \texttt{0.0}-ULP bit-exact parity across AVX-512F, scalar C++20, and Python) alongside strictly read-only Channel-1 operational audits. On the 5,000-rep paired cluster-bootstrap (\texttt{512} rows, \texttt{256} unique clusters, mean $\Delta = 0.03816797$, 95\% CI \texttt{[0.03491211, 0.04140234]}), \texttt{AVX-512F} executes in \textbf{0.7646~ms} (\textbf{798.1$\times$} faster than Python's \texttt{610.2476~ms} and \textbf{1.42$\times$} faster than scalar's \texttt{1.0821~ms}). Scaling to 50,000 replicates (\texttt{4,096} rows, \texttt{1,024} clusters, \texttt{51,200,000} cluster draws) sustains \textbf{25.5628~ms} (\textbf{2,002.91~M cluster draws/s}, \textbf{1.52$\times$} vs.\ scalar). On batched Ville/e-LOND trajectories (\texttt{128} arms $\times$ \texttt{4,096} steps = \texttt{524,288} factors), \texttt{AVX-512F} executes in \textbf{0.0965~ms} (\textbf{395.5$\times$} vs.\ Python, \textbf{11.11$\times$} vs.\ scalar, \texttt{0.0} max absolute difference).
+
+\begin{table*}[!tb]
+\centering
+\renewcommand{\arraystretch}{1.10}
+\caption{Cohort~B Quiescent Ryzen~7 9800X3D Zen~5 \texttt{AVX-512F} Benchmarks (\texttt{0.0}-ULP, \texttt{0~B} GPU) and Strictly Read-Only Channel-1 Audits (\texttt{artifacts/phase1\_report.json}).}
+\label{tab:cohortb}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+\jdheadrow
+\textbf{Workload / Channel-1 Audit} & \textbf{Problem Size} & \textbf{\texttt{AVX-512F}} & \textbf{C++20 Scalar} & \textbf{Python Ref} & \textbf{Speedup / Metric} & \textbf{Parity / Writes} \\
+\midrule
+Paired Cluster-Bootstrap (5k) & 512 rows, 256 cl, 5k reps & \textbf{0.7646~ms} & 1.0821~ms & 610.2476~ms & \textbf{798.1$\times$} Py / \textbf{1.42$\times$} Sc & \texttt{0.0}-ULP 3-way \\
+Cluster-Bootstrap Stress (50k) & 4,096 rows, 1,024 cl, 51.2M draws & \textbf{25.5628~ms} & 38.8299~ms & --- & \textbf{2,002.91~M}/s (\textbf{1.52$\times$} Sc) & \texttt{0.0}-ULP AVX/Sc \\
+Batched Ville / e-LOND & 128 arms $\times$ 4,096 = 524,288 & \textbf{0.0965~ms} & 1.0724~ms & 38.1613~ms & \textbf{395.5$\times$} Py / \textbf{11.11$\times$} Sc & \texttt{0.0}-ULP, \texttt{0.0} diff \\
+\midrule
+\texttt{ev\_calibration.sqlite} & 63 rows (60 res, 3 unres, 3 dom.) & \multicolumn{3}{c}{\texttt{harness2\_plan} (0.109), \texttt{radar} (0.216), \texttt{reflex\_ab} (0.090)} & Overall Brier \textbf{0.1410}, Win \textbf{90.0\%} & \texttt{?mode=ro}, \texttt{0} writes \\
+Constellation Manifests & 15 sibling \texttt{phase1\_report.json} & \multicolumn{3}{c}{15/15 valid JSON $\cdot$ 0 \texttt{NaN}/\texttt{Inf} $\cdot$ SHA-256 recorded} & \textbf{15/15 Clean} & \texttt{0} sibling writes \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+Channel-1 operational audits open live \texttt{ev\_\allowbreak calibration.\allowbreak sqlite} strictly via URI \texttt{?mode=ro\&immutable=1} (\texttt{0} writes, \texttt{0} duplicate prediction IDs, \texttt{0} non-finite cells, \texttt{0} thin-support domains): across \texttt{63} predictions (\texttt{60} resolved, \texttt{3} unresolved), overall Brier score is \texttt{0.141007} with \texttt{90.0\%} resolved win rate, decomposed across \texttt{harness2\_\allowbreak plan} (\texttt{35/38} resolved, Brier \texttt{0.109084}, final e-value \texttt{17,952.57}), \texttt{radar} (\texttt{19/19}, Brier \texttt{0.215921}, win \texttt{68.42\%}, e-value \texttt{2.61}), and \texttt{reflex\_\allowbreak ab} (\texttt{6/6}, Brier \texttt{0.090000}, win \texttt{100\%}, e-value \texttt{3.49}). Simultaneously, \texttt{StatCert} audits \textbf{15/15} sibling Constellation \texttt{phase1\_\allowbreak report.json} manifests (\texttt{0} non-finite values, \texttt{zero\_\allowbreak sibling\_\allowbreak writes\_\allowbreak verified = true}).
+
+\subsection{Cohort~C: Twelve-Attack Fail-Closed Red-Team Matrix}
+
+Cohort~C tests every study-design, statistical, provenance, and cryptographic boundary against \texttt{12} adversarial exploits (\texttt{ATK-01}--\texttt{ATK-12}). Table~\ref{tab:redteam} confirms \textbf{12/12} fail-closed rejections.
+
+\begin{table*}[!tb]
+\centering
+\renewcommand{\arraystretch}{1.07}
+\caption{Cohort~C Adversarial Red-Team Matrix (\texttt{12/12} Attacks Blocked Fail-Closed, \texttt{artifacts/phase1\_report.json}).}
+\label{tab:redteam}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}clll@{}}
+\toprule
+\jdheadrow
+\textbf{ID} & \textbf{Adversarial Exploit Vector} & \textbf{Enforcing Exception / Law} & \textbf{Outcome} \\
+\midrule
+\texttt{ATK-01} & Double-peek blind holdout (\texttt{uses=2 > 1}, \texttt{BUG1}) & \texttt{HoldoutLeakViolation} (\texttt{ST1}) & \textbf{Blocked} \\
+\texttt{ATK-02} & Holdout training/tuning taint (\texttt{train\_taint=True}) & \texttt{HoldoutLeakViolation} (\texttt{ST1}) & \textbf{Blocked} \\
+\texttt{ATK-03} & Fixed-horizon 2-peek without e-process ($\mathrm{FWER}=39/400=0.0975$, \texttt{BUG2a}) & \texttt{AnytimeValidityViolation} (\texttt{ST2}) & \textbf{Blocked} \\
+\texttt{ATK-04} & Running-max wealth substitution $\max_{s \le t} W_s$ (\texttt{BUG2b}) & \texttt{AnytimeValidityViolation} (\texttt{ST2}) & \textbf{Blocked} \\
+\texttt{ATK-05} & Over-budget e-LOND alpha spending ($\sum\gamma_i = 1.15 > 1.0$) & \texttt{MultipleTestingClusterViolation} (\texttt{ST3}) & \textbf{Blocked} \\
+\texttt{ATK-06} & Quadruplicated cluster IDs ($m=4, \mathrm{DEFF}=4.0$, \texttt{BUG3}) & \texttt{MultipleTestingClusterViolation} (\texttt{ST3}) & \textbf{Blocked} \\
+\texttt{ATK-07} & Non-finite (\texttt{NaN}/\texttt{Inf}) row contamination in native bootstrap & \texttt{SubgroupDenominatorViolation} (\texttt{ST4}) & \textbf{Blocked} \\
+\texttt{ATK-08} & Simpson denominator shift (aggregate $0.50 \to 0.70$, \texttt{BUG4a}) & \texttt{SubgroupDenominatorViolation} (\texttt{ST4}) & \textbf{Blocked} \\
+\texttt{ATK-09} & Masked subgroup regression on \texttt{minor} stratum (agg $0.58 \to 0.64$) & \texttt{SubgroupDenominatorViolation} (\texttt{ST4}) & \textbf{Blocked} \\
+\texttt{ATK-10} & Thin-support ($n < 5$) stratum exposing non-null rate (\texttt{rare\_domain}) & \texttt{SubgroupDenominatorViolation} (\texttt{ST4}) & \textbf{Blocked} \\
+\texttt{ATK-11} & Missing datamark boundary on span \texttt{99} allowing injection (\texttt{BUG4b}) & \texttt{SourceExclusionViolation} (\texttt{ST5}) & \textbf{Blocked} \\
+\texttt{ATK-12} & Single-bit \texttt{SHA-256} tamper in \texttt{golden\_vectors.json} & \texttt{SchemaIntegrityViolation} (\texttt{CRYPTO}) & \textbf{Blocked} \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+\begin{jdcallout}{Scope Boundaries \& Honest Limitations}
+\begin{enumerate}[itemsep=0.8pt,topsep=0.5pt,parsep=0pt]
+  \item \textbf{Finite-Space Exactness (\texttt{ST2}):} Lean~4.37.0 proves finite-space discrete Ville optional-stopping and exact rational binomial Simon two-stage bounds without Mathlib measure theory; continuous-time or asymptotic normal-approximation tests remain outside the Pure-\texttt{Init} kernel boundary.
+  \item \textbf{Upstream Labeling Assumption (\texttt{ST5}):} Datamarking non-interference guarantees structural verdict and citation invariance once spans carry verified \texttt{trustedEvidence} vs.\ \texttt{excludedProcedural} provenance tags; upstream ingestion pipelines must enforce boundary integrity before invoking \texttt{audit\_claim\_provenance}.
+  \item \textbf{Single-Node Zen~5 CPU Scope:} Reported \texttt{798.1$\times$} bootstrap and \texttt{395.5$\times$} Ville speedups reflect quiescent single-node Ryzen~7 9800X3D (\texttt{AVX-512F}) timings; portable Linux CI builds fall back automatically via CPUID to the bit-identical zero-FMA scalar path.
+  \item \textbf{Constructive Axiom Footprint:} Of \texttt{60} public theorems, \texttt{42} are strictly zero-axiom, \texttt{17} use \texttt{[propext]}, and \texttt{1} (\texttt{optional\_stopping\_closure}) uses \texttt{[propext, Quot.sound]}; \texttt{Classical.choice} is strictly absent across the entire tower.
+\end{enumerate}
+\end{jdcallout}
+
+\newpage
+\begin{naturemethods}
+\begin{jdreportingcard}
+  \jdreportrow{Hardware \& Policy}{Strictly CPU-only (\texttt{CUDA\_VISIBLE\_DEVICES=-1}, \texttt{0~B} GPU, Ollama \texttt{size\_vram=0}); Ryzen~7 9800X3D Zen~5 (\texttt{AVX-512F}); sequential \texttt{concurrency=1} verification.}
+  \jdreportrow{Lean~4.37.0 Tower}{\texttt{71} positive / \texttt{60} public Pure-\texttt{Init} theorems (\texttt{42} zero-axiom, \texttt{17} \texttt{[propext]}, \texttt{1} \texttt{[propext, Quot.sound]}; \texttt{0} Mathlib, \texttt{0} \texttt{Classical.choice}, \texttt{0} \texttt{sorryAx}); \texttt{5/5} kernels (\texttt{26} Challenge); \texttt{10/10} neg controls (\texttt{rc=1}).}
+  \jdreportrow{3-Way Parity \& SMT}{\texttt{24/24} Lean$\leftrightarrow$Py, \texttt{21/21} Lean$\leftrightarrow$C++20, \texttt{3/3} Simon exact (\texttt{0.0}-ULP, \texttt{SHA-256} locked); \texttt{17/17} \texttt{Z3} (\texttt{0} \texttt{z3.unknown}) + \texttt{10/10} \texttt{SymPy Rational}.}
+  \jdreportrow{Benchmarks \& Security}{\texttt{24/24} protocols (\texttt{10/10} Simon~1989); \texttt{0/20} ST5 flips vs.\ \texttt{20/20} naive; \texttt{0.765~ms} 5k boot (\texttt{798.1$\times$}), \texttt{2.00~B/s} 50k, \texttt{0.0965~ms} Ville (\texttt{395.5$\times$}); \texttt{12/12} red-team blocked; \texttt{0} Channel-1 writes.}
+\end{jdreportingcard}
+
+\natavail{Reproducibility}{{\sloppy All Pure-\texttt{Init} Lean~4.37.0 proofs, golden vectors, \texttt{Z3 + SymPy} symbolic checks, zero-FMA C++20/\texttt{AVX-512} builds, Cohort~A/B/C benchmarks, and \texttt{12/12} red-team gates reproduce strictly on CPU (\texttt{CUDA\_\allowbreak VISIBLE\_\allowbreak DEVICES=-1}, \texttt{concurrency=1}) via \texttt{sha256sum -c SHA256SUMS.txt}, \texttt{lake -d lean build}, \texttt{VerifyAxioms.lean} and \texttt{EmitGoldenVectors.lean} (with \texttt{-D warningAsError=true -D warn.sorry=true}), \texttt{uv sync --extra dev}, \texttt{uv run --no-sync python proofs/\allowbreak symbolic/\allowbreak verify\_\allowbreak statcert\_\allowbreak z3.py}, \texttt{uv run --no-sync statcert verify-golden}, \texttt{uv run --no-sync statcert simon-table}, and \texttt{uv run --no-sync pytest -v}, \texttt{ruff check}, and \texttt{ty check}.}}
+
+\natavail{Code, proof, and data availability}{Source code, Pure-\texttt{Init} Lean~4.37.0 proofs, 5-kernel Palomar comparator metadata, cryptographic golden vectors, and sealed benchmark artifacts are archived at \url{https://github.com/inSeas0n/statcert-frontier}. Code (\texttt{src/}, \texttt{csrc/}, \texttt{bench/}, \texttt{tests/}, \texttt{proofs/}) is licensed under MIT (\texttt{LICENSE}); formal Lean~4.37.0 proofs, golden vectors, and sealed artifacts under CC0-1.0 (\texttt{LICENSE-DATA-CC0}); and this technical report and vector figures (\texttt{paper/}) under CC-BY-4.0 (\texttt{LICENSE-DOCS-CC-BY-4.0}).}
+
+\natavail{AI assistance and affiliation disclaimer}{Author Jordan~D.\ Endres used Gemini~4 Neon~xHigh for drafting, refactoring, and verification automation; all \texttt{71} positive Lean~4.37.0 theorems, \texttt{5/5} independent kernel audits, \texttt{10/10} failing negative controls, \texttt{17/17} \texttt{Z3} and \texttt{10/10} \texttt{SymPy} symbolic checks, C++20/\texttt{AVX-512} kernels, \texttt{24/24} 3-way golden checks, and sealed benchmark artifacts were independently machine-checked. This work is independent research by Jordan~D.\ Endres and is not affiliated with, endorsed by, sponsored by, or officially connected to Google LLC, Google DeepMind, Alphabet Inc., or Springer Nature / Nature Portfolio. Preprints are self-published independent technical reports; any references to Gemini or Google products denote third-party tools used or evaluated, and all trademarks belong to their respective owners.}
+\end{naturemethods}
+
+{\footnotesize
+\bibliographystyle{plain}
+\bibliography{references}
+}
+
+\balance
+\end{document}

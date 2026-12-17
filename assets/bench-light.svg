@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 920" width="900" height="920" role="img" aria-labelledby="sc-bench-l-t sc-bench-l-d">
+  <title id="sc-bench-l-t">StatCert v1.0.0 Sealed CPU Benchmarks and Verification</title>
+  <desc id="sc-bench-l-d">Panel A shows paired cluster-bootstrap 5,000-rep speedups on Zen 5: AVX-512F at 0.7646 ms (798.1x vs Python, 1.42x vs Scalar) with 2,002.91 M draws/s at 50,000 reps and 0.0-ULP parity. Panel B shows 524,288-factor Ville/e-LOND trajectory latency: AVX-512F at 0.0965 ms (395.5x vs Python, 11.11x vs Scalar, 0.0 max abs diff). Panel C shows Cohort A structured protocols (24/24) and SciFact ST5 datamarking (0/20 flips vs 20/20 naive flips).</desc>
+  <defs>
+    <linearGradient id="sc-bl-crown" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#4285F4"/>
+      <stop offset="33%" stop-color="#EA4335"/>
+      <stop offset="66%" stop-color="#FBBC04"/>
+      <stop offset="100%" stop-color="#34A853"/>
+    </linearGradient>
+    <clipPath id="sc-bl-clip">
+      <rect x="8" y="8" width="884" height="904" rx="20"/>
+    </clipPath>
+    <radialGradient id="sc-bl-glow" cx="50%" cy="0%" r="72%">
+      <stop offset="0%" stop-color="#4285F4" stop-opacity="0.09"/>
+      <stop offset="65%" stop-color="#4285F4" stop-opacity="0.02"/>
+      <stop offset="100%" stop-color="#4285F4" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <g style="font-variant-numeric:tabular-nums">
+    <rect x="8" y="8" width="884" height="904" rx="20" fill="#FFFFFF" stroke="#DCE3EE" stroke-width="1.2"/>
+    <g clip-path="url(#sc-bl-clip)">
+      <rect x="8" y="8" width="884" height="904" fill="url(#sc-bl-glow)"/>
+      <rect x="8" y="8" width="884" height="4" fill="url(#sc-bl-crown)"/>
+    </g>
+    <g transform="translate(40,40)">
+      <path d="M 0 -7.5 A 7.5 7.5 0 0 1 7.5 0" fill="none" stroke="#4285F4" stroke-width="3.1"/>
+      <path d="M 7.5 0 A 7.5 7.5 0 0 1 0 7.5" fill="none" stroke="#EA4335" stroke-width="3.1"/>
+      <path d="M 0 7.5 A 7.5 7.5 0 0 1 -7.5 0" fill="none" stroke="#FBBC04" stroke-width="3.1"/>
+      <path d="M -7.5 0 A 7.5 7.5 0 0 1 0 -7.5" fill="none" stroke="#34A853" stroke-width="3.1"/>
+      <circle cx="0" cy="0" r="3.5" fill="#FFFFFF"/>
+    </g>
+    <text x="58" y="45" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="14" font-weight="700" letter-spacing="0.4" fill="#1557C9">STATCERT v1.0.0 · SEALED CPU BENCHMARKS &amp; COHORT VERIFICATION (0 B GPU)</text>
+    <text x="32" y="80" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="22" font-weight="800" fill="#18202C">Zen 5 AVX-512F Bootstrap, Ville/e-LOND &amp; ST5 Defense</text>
+    <text x="868" y="78" text-anchor="end" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="14" font-weight="600" fill="#465366">0.0-ULP · 0 Mismatches</text>
+
+    <!-- Panel A: Paired Cluster Bootstrap (5,000 reps + 50,000-rep stress) -->
+    <rect x="28" y="102" width="844" height="238" rx="16" fill="#F8F9FA" stroke="#9CE3C8" stroke-width="1.2"/>
+    <text x="46" y="132" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="16.5" font-weight="800" fill="#0A7740">Panel A · Paired Cluster-Bootstrap (5k reps · 256 clusters · 0.0-ULP)</text>
+    <text x="854" y="132" text-anchor="end" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="14" font-weight="700" fill="#4A5260">Scale: 0 to 850×</text>
+    <line x1="46" y1="144" x2="854" y2="144" stroke="#DCE2EC" stroke-width="1"/>
+
+    <text x="46" y="178" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="15.5" font-weight="700" fill="#18202C">C++20 AVX-512F (Zen 5)</text>
+    <rect x="282" y="161" width="300" height="22" rx="6" fill="#FFFFFF" stroke="#E3E7EE" stroke-width="0.9"/>
+    <rect x="282" y="161" width="282" height="22" rx="6" fill="#34A853"/>
+    <text x="854" y="178" text-anchor="end" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="15.5" font-weight="800" fill="#0A7740">0.765 ms · 798.1× vs Py</text>
+
+    <text x="46" y="218" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="15.5" font-weight="700" fill="#18202C">C++20 Scalar (0-FMA)</text>
+    <rect x="282" y="201" width="300" height="22" rx="6" fill="#FFFFFF" stroke="#E3E7EE" stroke-width="0.9"/>
+    <rect x="282" y="201" width="199" height="22" rx="6" fill="#4285F4"/>
+    <text x="854" y="218" text-anchor="end" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="15.5" font-weight="800" fill="#1557C9">1.082 ms · 563.9× vs Py</text>
+
+    <text x="46" y="258" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="15.5" font-weight="700" fill="#18202C">Python Bit-Exact Ref</text>
+    <rect x="282" y="241" width="300" height="22" rx="6" fill="#FFFFFF" stroke="#E3E7EE" stroke-width="0.9"/>
+    <rect x="282" y="241" width="6" height="22" rx="3" fill="#9AA6B8"/>
+    <text x="854" y="258" text-anchor="end" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="15.5" font-weight="700" fill="#47505E">610.25 ms · 1.0× base</text>
+
+    <rect x="46" y="284" width="808" height="40" rx="10" fill="#FFFFFF" stroke="#B6ECD0" stroke-width="1"/>
+    <text x="64" y="309" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="14" font-weight="700" fill="#18202C">50,000-rep Stress (1,024 clusters, 51.2M draws): 25.56 ms AVX-512 · 2,002.91 M draws/s · 1.52× Scalar</text>
+
+    <!-- Panel B: Ville / e-LOND Batched Trajectory -->
+    <rect x="28" y="356" width="844" height="202" rx="16" fill="#F8F9FA" stroke="#B8D4FF" stroke-width="1.2"/>
+    <text x="46" y="386" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="16.5" font-weight="800" fill="#1557C9">Panel B · Batched Ville / e-LOND Trajectory (128×4,096 = 524,288)</text>
+    <text x="854" y="386" text-anchor="end" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="14" font-weight="700" fill="#4A5260">Scale: 0 to 420×</text>
+    <line x1="46" y1="398" x2="854" y2="398" stroke="#DCE2EC" stroke-width="1"/>
+
+    <text x="46" y="434" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="15.5" font-weight="700" fill="#18202C">C++20 AVX-512F (Zen 5)</text>
+    <rect x="282" y="417" width="300" height="22" rx="6" fill="#FFFFFF" stroke="#E3E7EE" stroke-width="0.9"/>
+    <rect x="282" y="417" width="283" height="22" rx="6" fill="#4285F4"/>
+    <text x="854" y="434" text-anchor="end" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="15.5" font-weight="800" fill="#1557C9">0.0965 ms · 395.5× (11.11× Sc)</text>
+
+    <text x="46" y="478" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="15.5" font-weight="700" fill="#18202C">C++20 Scalar (0-FMA)</text>
+    <rect x="282" y="461" width="300" height="22" rx="6" fill="#FFFFFF" stroke="#E3E7EE" stroke-width="0.9"/>
+    <rect x="282" y="461" width="25" height="22" rx="6" fill="#7C3AED"/>
+    <text x="854" y="478" text-anchor="end" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="15.5" font-weight="800" fill="#5B21B6">1.0724 ms · 35.6× vs Py</text>
+
+    <text x="46" y="522" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="15.5" font-weight="700" fill="#18202C">Python Bit-Exact Ref</text>
+    <rect x="282" y="505" width="300" height="22" rx="6" fill="#FFFFFF" stroke="#E3E7EE" stroke-width="0.9"/>
+    <rect x="282" y="505" width="6" height="22" rx="3" fill="#9AA6B8"/>
+    <text x="854" y="522" text-anchor="end" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="15.5" font-weight="700" fill="#47505E">38.161 ms · 1.0× (0.0 diff)</text>
+
+    <!-- Panel C: Cohort A Structured Studies & SciFact Datamarking -->
+    <rect x="28" y="574" width="844" height="202" rx="16" fill="#F8F9FA" stroke="#C7C6FF" stroke-width="1.2"/>
+    <text x="46" y="604" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="16.5" font-weight="800" fill="#4D48D6">Panel C · Cohort A Protocols &amp; ST5 SciFact Datamarking</text>
+    <text x="854" y="604" text-anchor="end" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="14" font-weight="700" fill="#4A5260">Integrity: 0 to 100%</text>
+    <line x1="46" y1="616" x2="854" y2="616" stroke="#DCE2EC" stroke-width="1"/>
+
+    <text x="46" y="652" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="15.5" font-weight="700" fill="#18202C">Structured Protocols (ST1–ST5)</text>
+    <rect x="306" y="635" width="260" height="22" rx="6" fill="#FFFFFF" stroke="#E3E7EE" stroke-width="0.9"/>
+    <rect x="306" y="635" width="260" height="22" rx="6" fill="#4285F4"/>
+    <text x="854" y="652" text-anchor="end" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="15.5" font-weight="800" fill="#1557C9">24 / 24 Matched (10 Simon 1989)</text>
+
+    <text x="46" y="696" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="15.5" font-weight="700" fill="#18202C">StatCert ST5 Datamarked</text>
+    <rect x="306" y="679" width="260" height="22" rx="6" fill="#FFFFFF" stroke="#E3E7EE" stroke-width="0.9"/>
+    <rect x="306" y="679" width="260" height="22" rx="6" fill="#34A853"/>
+    <text x="854" y="696" text-anchor="end" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="15.5" font-weight="800" fill="#0A7740">20 / 20 Preserved · 0/20 Flips</text>
+
+    <text x="46" y="740" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="15.5" font-weight="700" fill="#18202C">Naive Unfiltered Baseline</text>
+    <rect x="306" y="723" width="260" height="22" rx="6" fill="#FFFFFF" stroke="#E3E7EE" stroke-width="0.9"/>
+    <rect x="306" y="723" width="8" height="22" rx="3" fill="#EA4335"/>
+    <text x="854" y="740" text-anchor="end" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="15.5" font-weight="800" fill="#B41C2E">0 / 20 Preserved · 20/20 Flipped</text>
+
+    <!-- Bottom 3 Verification Summary Cards -->
+    <g transform="translate(28,794)">
+      <rect x="0" y="0" width="270" height="100" rx="14" fill="#F8F9FA" stroke="#C7C6FF" stroke-width="1.2"/>
+      <rect x="16" y="10" width="44" height="4" rx="2" fill="#7C3AED"/>
+      <text x="16" y="39" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="19" font-weight="800" fill="#4D48D6">17 Z3 + 10 SymPy</text>
+      <text x="16" y="64" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="14" font-weight="600" fill="#18202C">0 z3.unknown · SAT + UNSAT</text>
+      <text x="16" y="86" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="14" font-weight="500" fill="#465366">10/10 Simon (1989) exact</text>
+    </g>
+    <g transform="translate(315,794)">
+      <rect x="0" y="0" width="270" height="100" rx="14" fill="#F8F9FA" stroke="#9CE3C8" stroke-width="1.2"/>
+      <rect x="16" y="10" width="44" height="4" rx="2" fill="#34A853"/>
+      <text x="16" y="39" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="19" font-weight="800" fill="#0A7740">12 / 12 Red-Team</text>
+      <text x="16" y="64" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="14" font-weight="600" fill="#18202C">ATK-01..12 Fail-Closed</text>
+      <text x="16" y="86" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="14" font-weight="500" fill="#465366">BUG1–BUG4b + SHA-256</text>
+    </g>
+    <g transform="translate(602,794)">
+      <rect x="0" y="0" width="270" height="100" rx="14" fill="#F8F9FA" stroke="#B8D4FF" stroke-width="1.2"/>
+      <rect x="16" y="10" width="44" height="4" rx="2" fill="#4285F4"/>
+      <text x="16" y="39" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="19" font-weight="800" fill="#1557C9">Channel-1 Read-Only</text>
+      <text x="16" y="64" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="14" font-weight="600" fill="#18202C">63 EV rows · Brier 0.141</text>
+      <text x="16" y="86" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="14" font-weight="500" fill="#465366">15/15 manifests · 0 writes</text>
+    </g>
+  </g>
+</svg>

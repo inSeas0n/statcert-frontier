@@ -1,0 +1,182 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 410" width="1100" height="410" role="img" aria-label="StatCert v1.0.0 five-law architecture, Zen 5 AVX-512F benchmark speedups, and Cohort A, C, and Channel-1 verification">
+  <defs>
+    <linearGradient id="f1-top" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#1A73E8"/>
+      <stop offset="33%" stop-color="#EA4335"/>
+      <stop offset="66%" stop-color="#FABB05"/>
+      <stop offset="100%" stop-color="#00C86B"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="0" y="0" width="1100" height="410" fill="#FFFFFF"/>
+
+  <!-- ================= PANEL A ================= -->
+  <rect x="8" y="8" width="358" height="394" rx="10" fill="#F8FAFD" stroke="#DCE3EE" stroke-width="1.2"/>
+  <rect x="8" y="8" width="358" height="3.5" rx="2" fill="url(#f1-top)"/>
+  <text x="20" y="34" font-family="'Segoe UI','Inter',Arial,sans-serif" font-size="16" font-weight="800" fill="#18202C">a</text>
+  <text x="38" y="34" font-family="'Segoe UI','Inter',Arial,sans-serif" font-size="13.5" font-weight="700" fill="#18202C">5-Law Proof Tower &amp; 3-Way Parity</text>
+
+  <!-- Law ST1 -->
+  <rect x="22" y="48" width="330" height="46" rx="7" fill="#FFFFFF" stroke="#B4D0FA" stroke-width="1.1"/>
+  <rect x="22" y="48" width="5" height="46" rx="2" fill="#1A73E8"/>
+  <text x="36" y="66" font-family="'Segoe UI','Inter',Arial,sans-serif" font-size="11.8" font-weight="800" fill="#1557C9">ST1 · Linear Blind-Holdout &amp; Tiers</text>
+  <text x="36" y="84" font-family="'Segoe UI','Inter',Arial,sans-serif" font-size="11" font-weight="500" fill="#465366">Single-shot uses ≤ 1 · taint=false · BUG1</text>
+
+  <!-- Law ST2 -->
+  <rect x="22" y="100" width="330" height="46" rx="7" fill="#FFFFFF" stroke="#D5C8FF" stroke-width="1.1"/>
+  <rect x="22" y="100" width="5" height="46" rx="2" fill="#7C3AED"/>
+  <text x="36" y="118" font-family="'Segoe UI','Inter',Arial,sans-serif" font-size="11.8" font-weight="800" fill="#6D28D9">ST2 · Anytime Ville &amp; Exact Simon</text>
+  <text x="36" y="136" font-family="'Segoe UI','Inter',Arial,sans-serif" font-size="11" font-weight="500" fill="#465366">P(W_τ ≥ 1/α) ≤ α · 10/10 Simon · BUG2</text>
+
+  <!-- Law ST3 -->
+  <rect x="22" y="152" width="330" height="46" rx="7" fill="#FFFFFF" stroke="#F8D69B" stroke-width="1.1"/>
+  <rect x="22" y="152" width="5" height="46" rx="2" fill="#D97706"/>
+  <text x="36" y="170" font-family="'Segoe UI','Inter',Arial,sans-serif" font-size="11.8" font-weight="800" fill="#B45309">ST3 · Weighted e-LOND &amp; DEFF</text>
+  <text x="36" y="188" font-family="'Segoe UI','Inter',Arial,sans-serif" font-size="11" font-weight="500" fill="#465366">Σγ_i ≤ 1 · cluster nodup · DEFF=4 BUG3</text>
+
+  <!-- Law ST4 -->
+  <rect x="22" y="204" width="330" height="46" rx="7" fill="#FFFFFF" stroke="#A7E8C9" stroke-width="1.1"/>
+  <rect x="22" y="204" width="5" height="46" rx="2" fill="#0D9458"/>
+  <text x="36" y="222" font-family="'Segoe UI','Inter',Arial,sans-serif" font-size="11.8" font-weight="800" fill="#0A7740">ST4 · Subgroups &amp; Thin Support</text>
+  <text x="36" y="240" font-family="'Segoe UI','Inter',Arial,sans-serif" font-size="11" font-weight="500" fill="#465366">w_cand=w_base · n&lt;5 null · 0 NaN · BUG4a</text>
+
+  <!-- Law ST5 -->
+  <rect x="22" y="256" width="330" height="46" rx="7" fill="#FFFFFF" stroke="#F5C2C0" stroke-width="1.1"/>
+  <rect x="22" y="256" width="5" height="46" rx="2" fill="#DC2626"/>
+  <text x="36" y="274" font-family="'Segoe UI','Inter',Arial,sans-serif" font-size="11.8" font-weight="800" fill="#B91C1C">ST5 · Datamarked Provenance</text>
+  <text x="36" y="292" font-family="'Segoe UI','Inter',Arial,sans-serif" font-size="11" font-weight="500" fill="#465366">arXiv:2612.00409 · 0/20 flips · BUG4b</text>
+
+  <!-- Convergence footer -->
+  <rect x="22" y="314" width="330" height="76" rx="8" fill="#18202C"/>
+  <text x="187" y="338" text-anchor="middle" font-family="'Segoe UI','Inter',Arial,sans-serif" font-size="12.5" font-weight="700" fill="#57E8A8">24 / 24 3-Way Parity · 0.0-ULP</text>
+  <text x="187" y="357" text-anchor="middle" font-family="'Segoe UI','Inter',Arial,sans-serif" font-size="10.8" font-weight="500" fill="#C7D2E2">Lean 4.37.0 (5/5 Kernels) ↔ Z3/SymPy ↔ AVX-512</text>
+  <text x="187" y="375" text-anchor="middle" font-family="'Segoe UI','Inter',Arial,sans-serif" font-size="10.5" font-weight="500" fill="#94A3B8">71 pos / 60 pub thms · 10/10 neg · 0 Classical.choice</text>
+
+  <!-- ================= PANEL B ================= -->
+  <rect x="378" y="8" width="352" height="394" rx="10" fill="#F8FAFD" stroke="#DCE3EE" stroke-width="1.2"/>
+  <text x="390" y="34" font-family="'Segoe UI','Inter',Arial,sans-serif" font-size="16" font-weight="800" fill="#18202C">b</text>
+  <text x="408" y="34" font-family="'Segoe UI','Inter',Arial,sans-serif" font-size="13.5" font-weight="700" fill="#18202C">Zen 5 AVX-512F Engine (0 B GPU)</text>
+  <text x="408" y="52" font-family="'Segoe UI','Inter',Arial,sans-serif" font-size="11" font-weight="500" fill="#505D70">Zero-FMA C++20 · 0.0-ULP vs Scalar &amp; Python</text>
+
+  <!-- Sub-card B1: Paired Cluster-Bootstrap -->
+  <rect x="392" y="64" width="324" height="156" rx="8" fill="#FFFFFF" stroke="#DCE3EE" stroke-width="1"/>
+  <text x="404" y="84" font-family="'Segoe UI','Inter',Arial,sans-serif" font-size="11.5" font-weight="700" fill="#0A7740">Paired Cluster-Bootstrap (5k reps · 256 cl)</text>
+
+  <!-- Bar 1: AVX-512F (798.1/850 = 93.9% of 210px = 197px) -->
+  <text x="404" y="105" font-family="'Segoe UI','Inter',Arial,sans-serif" font-size="10.8" font-weight="600" fill="#18202C">AVX-512F</text>
+  <rect x="484" y="94" width="218" height="14" rx="4" fill="#F1F5F9"/>
+  <rect x="484" y="94" width="204" height="14" rx="4" fill="#0D9458"/>
+  <text x="702" y="121" text-anchor="end" font-family="'Segoe UI','Inter',Arial,sans-serif" font-size="10.5" font-weight="700" fill="#0A7740">0.765 ms · 798.1× vs Py</text>
+
+  <!-- Bar 2: Scalar (563.9/850 = 66.3% of 218 = 145px) -->
+  <text x="404" y="139" font-family="'Segoe UI','Inter',Arial,sans-serif" font-size="10.8" font-weight="600" fill="#18202C">C++ Scalar</text>
+  <rect x="484" y="128" width="218" height="14" rx="4" fill="#F1F5F9"/>
+  <rect x="484" y="128" width="145" height="14" rx="4" fill="#1A73E8"/>
+  <text x="702" y="155" text-anchor="end" font-family="'Segoe UI','Inter',Arial,sans-serif" font-size="10.5" font-weight="700" fill="#1557C9">1.082 ms · 563.9× vs Py</text>
+
+  <!-- Bar 3: Python (1.0x) -->
+  <text x="404" y="173" font-family="'Segoe UI','Inter',Arial,sans-serif" font-size="10.8" font-weight="600" fill="#465366">Python Ref</text>
+  <rect x="484" y="162" width="218" height="14" rx="4" fill="#F1F5F9"/>
+  <rect x="484" y="162" width="4" height="14" rx="2" fill="#94A3B8"/>
+  <text x="702" y="173" text-anchor="end" font-family="'Segoe UI','Inter',Arial,sans-serif" font-size="10.5" font-weight="600" fill="#505D70">610.25 ms · 1.0× base</text>
+
+  <!-- 50k stress callout -->
+  <rect x="402" y="186" width="304" height="26" rx="5" fill="#ECFDF5" stroke="#A7E8C9" stroke-width="0.9"/>
+  <text x="554" y="203" text-anchor="middle" font-family="'Segoe UI','Inter',Arial,sans-serif" font-size="10.3" font-weight="700" fill="#065F46">50k Stress (51.2M draws): 25.56 ms · 2.00 B/s</text>
+
+  <!-- Sub-card B2: Batched Ville / e-LOND -->
+  <rect x="392" y="232" width="324" height="158" rx="8" fill="#FFFFFF" stroke="#DCE3EE" stroke-width="1"/>
+  <text x="404" y="252" font-family="'Segoe UI','Inter',Arial,sans-serif" font-size="11.5" font-weight="700" fill="#1557C9">Batched Ville / e-LOND (128×4,096 = 524k)</text>
+
+  <!-- Bar 1: AVX-512F (395.5/420 = 94.2% of 218 = 205px) -->
+  <text x="404" y="274" font-family="'Segoe UI','Inter',Arial,sans-serif" font-size="10.8" font-weight="600" fill="#18202C">AVX-512F</text>
+  <rect x="484" y="263" width="218" height="14" rx="4" fill="#F1F5F9"/>
+  <rect x="484" y="263" width="205" height="14" rx="4" fill="#1A73E8"/>
+  <text x="702" y="290" text-anchor="end" font-family="'Segoe UI','Inter',Arial,sans-serif" font-size="10.5" font-weight="700" fill="#1557C9">0.0965 ms · 395.5× (11.11× Sc)</text>
+
+  <!-- Bar 2: Scalar (35.6/420 = 8.5% of 218 = 19px) -->
+  <text x="404" y="308" font-family="'Segoe UI','Inter',Arial,sans-serif" font-size="10.8" font-weight="600" fill="#18202C">C++ Scalar</text>
+  <rect x="484" y="297" width="218" height="14" rx="4" fill="#F1F5F9"/>
+  <rect x="484" y="297" width="19" height="14" rx="4" fill="#7C3AED"/>
+  <text x="702" y="308" text-anchor="end" font-family="'Segoe UI','Inter',Arial,sans-serif" font-size="10.5" font-weight="700" fill="#6D28D9">1.0724 ms · 35.6× Py</text>
+
+  <!-- Bar 3: Python (1.0x) -->
+  <text x="404" y="336" font-family="'Segoe UI','Inter',Arial,sans-serif" font-size="10.8" font-weight="600" fill="#465366">Python Ref</text>
+  <rect x="484" y="325" width="218" height="14" rx="4" fill="#F1F5F9"/>
+  <rect x="484" y="325" width="4" height="14" rx="2" fill="#94A3B8"/>
+  <text x="702" y="336" text-anchor="end" font-family="'Segoe UI','Inter',Arial,sans-serif" font-size="10.5" font-weight="600" fill="#505D70">38.161 ms · 1.0× (0.0 diff)</text>
+
+  <!-- 0.0-ULP callout -->
+  <rect x="402" y="352" width="304" height="28" rx="5" fill="#EFF6FF" stroke="#B4D0FA" stroke-width="0.9"/>
+  <text x="554" y="370" text-anchor="middle" font-family="'Segoe UI','Inter',Arial,sans-serif" font-size="10.3" font-weight="700" fill="#1557C9">Mean Δ 0.0382 · CI95 [0.0349, 0.0414] · 0-ULP</text>
+
+  <!-- ================= PANEL C ================= -->
+  <rect x="742" y="8" width="350" height="394" rx="10" fill="#F8FAFD" stroke="#DCE3EE" stroke-width="1.2"/>
+  <text x="754" y="34" font-family="'Segoe UI','Inter',Arial,sans-serif" font-size="16" font-weight="800" fill="#18202C">c</text>
+  <text x="772" y="34" font-family="'Segoe UI','Inter',Arial,sans-serif" font-size="13.5" font-weight="700" fill="#18202C">Cohorts A/C &amp; Channel-1 Audit</text>
+  <text x="772" y="52" font-family="'Segoe UI','Inter',Arial,sans-serif" font-size="11" font-weight="500" fill="#505D70">Protocols · SciFact ST5 · Read-Only EV DB</text>
+
+  <!-- Sub-card C1: Cohort A & C -->
+  <rect x="756" y="64" width="322" height="162" rx="8" fill="#FFFFFF" stroke="#DCE3EE" stroke-width="1"/>
+  <text x="768" y="84" font-family="'Segoe UI','Inter',Arial,sans-serif" font-size="11.5" font-weight="700" fill="#18202C">Cohort A Studies &amp; Cohort C Red-Team</text>
+
+  <!-- Row 1: Structured Protocols 24/24 -->
+  <text x="768" y="106" font-family="'Segoe UI','Inter',Arial,sans-serif" font-size="10.8" font-weight="600" fill="#18202C">Protocols (10 Simon)</text>
+  <rect x="898" y="95" width="110" height="13" rx="4" fill="#F1F5F9"/>
+  <rect x="898" y="95" width="110" height="13" rx="4" fill="#1A73E8"/>
+  <text x="1068" y="106" text-anchor="end" font-family="'Segoe UI','Inter',Arial,sans-serif" font-size="10.8" font-weight="700" fill="#1557C9">24 / 24</text>
+
+  <!-- Row 2: ST5 Datamarked 20/20 -->
+  <text x="768" y="135" font-family="'Segoe UI','Inter',Arial,sans-serif" font-size="10.8" font-weight="600" fill="#18202C">ST5 Datamarked</text>
+  <rect x="898" y="124" width="110" height="13" rx="4" fill="#F1F5F9"/>
+  <rect x="898" y="124" width="110" height="13" rx="4" fill="#0D9458"/>
+  <text x="1068" y="135" text-anchor="end" font-family="'Segoe UI','Inter',Arial,sans-serif" font-size="10.8" font-weight="700" fill="#0A7740">0/20 Flips</text>
+
+  <!-- Row 3: Naive Baseline 20/20 flipped -->
+  <text x="768" y="164" font-family="'Segoe UI','Inter',Arial,sans-serif" font-size="10.8" font-weight="600" fill="#18202C">Naive Unfiltered</text>
+  <rect x="898" y="153" width="110" height="13" rx="4" fill="#FEE2E2"/>
+  <rect x="898" y="153" width="6" height="13" rx="2" fill="#DC2626"/>
+  <text x="1068" y="164" text-anchor="end" font-family="'Segoe UI','Inter',Arial,sans-serif" font-size="10.8" font-weight="700" fill="#B91C1C">20/20 Flip</text>
+
+  <!-- Row 4: Red-Team 12/12 -->
+  <text x="768" y="193" font-family="'Segoe UI','Inter',Arial,sans-serif" font-size="10.8" font-weight="600" fill="#18202C">Red-Team Matrix</text>
+  <rect x="898" y="182" width="110" height="13" rx="4" fill="#F1F5F9"/>
+  <rect x="898" y="182" width="110" height="13" rx="4" fill="#7C3AED"/>
+  <text x="1068" y="193" text-anchor="end" font-family="'Segoe UI','Inter',Arial,sans-serif" font-size="10.8" font-weight="700" fill="#6D28D9">12 / 12</text>
+
+  <!-- Footnote -->
+  <text x="917" y="216" text-anchor="middle" font-family="'Segoe UI','Inter',Arial,sans-serif" font-size="10.3" font-weight="600" fill="#505D70">17/17 Z3 (0 unknown) · 10/10 SymPy Rational</text>
+
+  <!-- Sub-card C2: Channel-1 Read-Only Audit -->
+  <rect x="756" y="238" width="322" height="152" rx="8" fill="#FFFFFF" stroke="#DCE3EE" stroke-width="1"/>
+  <text x="768" y="258" font-family="'Segoe UI','Inter',Arial,sans-serif" font-size="11.5" font-weight="700" fill="#18202C">Channel-1 ev_calibration.sqlite (0 Writes)</text>
+
+  <!-- Table Header -->
+  <rect x="766" y="267" width="302" height="20" rx="3" fill="#EFF6FF"/>
+  <text x="774" y="281" font-family="'Segoe UI','Inter',Arial,sans-serif" font-size="10.3" font-weight="700" fill="#1557C9">Domain</text>
+  <text x="896" y="281" text-anchor="end" font-family="'Segoe UI','Inter',Arial,sans-serif" font-size="10.3" font-weight="700" fill="#1557C9">Res.</text>
+  <text x="968" y="281" text-anchor="end" font-family="'Segoe UI','Inter',Arial,sans-serif" font-size="10.3" font-weight="700" fill="#1557C9">Brier</text>
+  <text x="1060" y="281" text-anchor="end" font-family="'Segoe UI','Inter',Arial,sans-serif" font-size="10.3" font-weight="700" fill="#1557C9">e-Value</text>
+
+  <!-- Domain 1 -->
+  <text x="774" y="303" font-family="'Segoe UI','Inter',Arial,sans-serif" font-size="10.5" font-weight="600" fill="#18202C">harness2_plan</text>
+  <text x="896" y="303" text-anchor="end" font-family="'Segoe UI','Inter',Arial,sans-serif" font-size="10.5" fill="#465366">35 / 38</text>
+  <text x="968" y="303" text-anchor="end" font-family="'Segoe UI','Inter',Arial,sans-serif" font-size="10.5" font-weight="600" fill="#0A7740">0.109</text>
+  <text x="1060" y="303" text-anchor="end" font-family="'Segoe UI','Inter',Arial,sans-serif" font-size="10.5" font-weight="700" fill="#1557C9">17,952.6</text>
+
+  <!-- Domain 2 -->
+  <text x="774" y="323" font-family="'Segoe UI','Inter',Arial,sans-serif" font-size="10.5" font-weight="600" fill="#18202C">radar</text>
+  <text x="896" y="323" text-anchor="end" font-family="'Segoe UI','Inter',Arial,sans-serif" font-size="10.5" fill="#465366">19 / 19</text>
+  <text x="968" y="323" text-anchor="end" font-family="'Segoe UI','Inter',Arial,sans-serif" font-size="10.5" font-weight="600" fill="#B45309">0.216</text>
+  <text x="1060" y="323" text-anchor="end" font-family="'Segoe UI','Inter',Arial,sans-serif" font-size="10.5" font-weight="700" fill="#1557C9">2.61</text>
+
+  <!-- Domain 3 -->
+  <text x="774" y="343" font-family="'Segoe UI','Inter',Arial,sans-serif" font-size="10.5" font-weight="600" fill="#18202C">reflex_ab</text>
+  <text x="896" y="343" text-anchor="end" font-family="'Segoe UI','Inter',Arial,sans-serif" font-size="10.5" fill="#465366">6 / 6</text>
+  <text x="968" y="343" text-anchor="end" font-family="'Segoe UI','Inter',Arial,sans-serif" font-size="10.5" font-weight="600" fill="#0A7740">0.090</text>
+  <text x="1060" y="343" text-anchor="end" font-family="'Segoe UI','Inter',Arial,sans-serif" font-size="10.5" font-weight="700" fill="#1557C9">3.49</text>
+
+  <!-- Channel-1 footer pill -->
+  <rect x="766" y="354" width="302" height="26" rx="5" fill="#ECFDF5" stroke="#A7E8C9" stroke-width="0.9"/>
+  <text x="917" y="371" text-anchor="middle" font-family="'Segoe UI','Inter',Arial,sans-serif" font-size="10.2" font-weight="700" fill="#065F46">Overall Brier 0.141 · 15/15 Manifests Clean</text>
+</svg>

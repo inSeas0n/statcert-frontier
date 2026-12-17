@@ -15,6 +15,12 @@
 *.sha256 text eol=lf
 LICENSE text eol=lf
 LICENSE-DATA-CC0 text eol=lf
+LICENSE-DOCS-CC-BY-4.0 text eol=lf
+*.svg text eol=lf
+*.tex text eol=lf
+*.sty text eol=lf
+*.bib text eol=lf
+*.pdf binary
 *.dll binary
 *.so binary
 *.lib binary

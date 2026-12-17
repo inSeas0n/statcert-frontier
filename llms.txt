@@ -1,0 +1,15 @@
+# StatCert (`inSeas0n/statcert-frontier`, v1.0.0)
+> Proof-Carrying Study-Design Types & Claim Certifier enforcing blind-holdout linearity (`ST1`), anytime-valid Ville & Simon two-stage soundness (`ST2`), e-LOND & cluster-DEFF deduplication (`ST3`), matched-denominator subgroups & thin-support (`ST4`), and datamarked source-exclusion provenance (`ST5`) with 3-way parity across Pure-`Init` Lean `4.37.0`, Z3 + SymPy `Rational`, and zero-FMA `C++20/AVX-512` (`0 B` GPU). Independent research by Jordan D. Endres (ORCID `0009-0007-1081-324X`, https://jordanendres.com); not affiliated with, endorsed by, sponsored by, or officially connected to Google LLC, Google DeepMind, Alphabet Inc., or Springer Nature / Nature Portfolio.
+
+## Core Entrypoints
+- [README.md](README.md): Overview, five laws (`ST1`–`ST5`), benchmarks, quickstart, hybrid licenses (`MIT` / `CC0-1.0` / `CC-BY-4.0`).
+- [src/statcert/shim.py](src/statcert/shim.py) & [src/statcert/cli.py](src/statcert/cli.py): Fail-closed Law 5A1 API & `statcert` CLI (`verify-golden|certify|audit-manifest|audit-channel1|simon-table`).
+- [lean/VerifyAxioms.lean](lean/VerifyAxioms.lean), [lean/EmitGoldenVectors.lean](lean/EmitGoldenVectors.lean) & [lean/Challenge.lean](lean/Challenge.lean): Pure-`Init` Lean `4.37.0` (`71` pos / `60` pub theorems: `42` zero-axiom, `17` `[propext]`, `1` `[propext, Quot.sound]`; `0` Mathlib/`Classical.choice`/`sorryAx`; `5/5` kernels; `10/10` neg controls).
+- [csrc/statcert_avx512.cpp](csrc/statcert_avx512.cpp) & [proofs/symbolic/verify_statcert_z3.py](proofs/symbolic/verify_statcert_z3.py): Zero-FMA `C++20/AVX-512` engine (`0.765 ms` 5k boot = `798.1x` Py, `2.00 B` draws/s at 50k, `0.0965 ms` 524k Ville = `395.5x` Py / `11.11x` Sc, `0.0`-ULP) and `17/17` Z3 + `10/10` SymPy suite.
+- [artifacts/phase1_report.json](artifacts/phase1_report.json) & [paper/main.tex](paper/main.tex): Sealed metrics (`24/24` parity, `24/24` protocols incl. `10/10` Simon 1989, `0/20` datamarked vs `20/20` naive flips, `12/12` red-team blocked, read-only `63` EV rows + `15/15` manifests) and CC-BY-4.0 report.
+
+## Reproducible Verification (`0 B` GPU, `concurrency = 1`)
+- `sha256sum -c SHA256SUMS.txt`
+- `lake -d lean build && (cd lean && lake env lean -D warningAsError=true -D warn.sorry=true VerifyAxioms.lean)`
+- `uv sync --extra dev && uv run --no-sync python proofs/symbolic/verify_statcert_z3.py`
+- `uv run --no-sync statcert verify-golden && uv run --no-sync pytest -v && uv run --no-sync ruff check && uv run --no-sync ty check`
