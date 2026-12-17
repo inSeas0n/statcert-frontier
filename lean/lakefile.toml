@@ -1,0 +1,15 @@
+name = "statcert"
+version = "1.0.0"
+defaultTargets = ["StatCert", "Challenge"]
+
+[leanOptions]
+warningAsError = true
+warn.sorry = true
+linter.unusedSimpArgs = true
+linter.unusedVariables = true
+
+[[lean_lib]]
+name = "StatCert"
+
+[[lean_lib]]
+name = "Challenge"

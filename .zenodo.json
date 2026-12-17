@@ -1,0 +1,39 @@
+{
+  "title": "StatCert: Proof-Carrying Study-Design Types, Blind-Holdout Linearity, Anytime-Valid e-Value/Ville Soundness & Source-Exclusion Claim Certifier",
+  "version": "1.0.0",
+  "publication_date": "2026-12-17",
+  "upload_type": "software",
+  "license": "MIT",
+  "description": "Proof-carrying statistical claim certifier unifying linear blind-holdout study-design types (ST1), anytime-valid Ville optional-stopping and Simon two-stage rational Type-I soundness (ST2), weighted e-Bonferroni/e-LOND and cluster-DEFF deduplication (ST3), matched-denominator subgroup non-regression and thin-support invariants (ST4), and datamarked source-exclusion provenance non-interference (ST5) across a Pure-Init Lean 4.37.0 proof tower, Z3/SymPy exact verifier, and zero-FMA C++20/AVX-512 deterministic paired cluster-bootstrap DLL. Independent research by Jordan D. Endres; not affiliated with, endorsed by, sponsored by, or officially connected to Google LLC, Google DeepMind, Alphabet Inc., or Springer Nature / Nature Portfolio.",
+  "creators": [
+    {
+      "name": "Endres, Jordan D.",
+      "orcid": "0009-0007-1081-324X"
+    }
+  ],
+  "keywords": [
+    "statistical-verification",
+    "study-design-types",
+    "blind-holdout",
+    "e-values",
+    "ville-inequality",
+    "simon-two-stage",
+    "cluster-bootstrap",
+    "datamarking",
+    "lean4",
+    "z3",
+    "avx-512"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/inSeas0n/statcert-frontier",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://jordanendres.com",
+      "relation": "isDocumentedBy",
+      "scheme": "url"
+    }
+  ]
+}

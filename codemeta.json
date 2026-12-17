@@ -1,0 +1,42 @@
+{
+  "@context": "https://w3id.org/codemeta/3.0",
+  "@type": "SoftwareSourceCode",
+  "name": "StatCert: Proof-Carrying Study-Design Types, Blind-Holdout Linearity, Anytime-Valid e-Value/Ville Soundness & Source-Exclusion Claim Certifier",
+  "version": "1.0.0",
+  "datePublished": "2026-12-17",
+  "dateModified": "2026-12-17",
+  "license": [
+    "https://spdx.org/licenses/MIT",
+    "https://spdx.org/licenses/CC0-1.0"
+  ],
+  "codeRepository": "https://github.com/inSeas0n/statcert-frontier",
+  "url": "https://jordanendres.com",
+  "programmingLanguage": [
+    "Lean 4",
+    "C++20",
+    "Python"
+  ],
+  "author": [
+    {
+      "@type": "Person",
+      "@id": "https://orcid.org/0009-0007-1081-324X",
+      "givenName": "Jordan D.",
+      "familyName": "Endres",
+      "email": "jdendres93@gmail.com"
+    }
+  ],
+  "keywords": [
+    "statistical-verification",
+    "study-design-types",
+    "blind-holdout",
+    "e-values",
+    "ville-inequality",
+    "simon-two-stage",
+    "cluster-bootstrap",
+    "datamarking",
+    "lean4",
+    "z3",
+    "avx-512"
+  ],
+  "description": "Proof-carrying study-design types, linear blind-holdout conservation, anytime-valid Ville/e-LOND/Simon two-stage soundness, cluster-DEFF & subgroup non-regression hard gates, and datamarked source-exclusion claim certifier."
+}

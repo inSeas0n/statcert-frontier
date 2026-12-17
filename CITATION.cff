@@ -1,0 +1,40 @@
+cff-version: 1.2.0
+message: "If you use StatCert in research or software, please cite it using this metadata."
+title: "StatCert: Proof-Carrying Study-Design Types, Blind-Holdout Linearity, Anytime-Valid e-Value/Ville Soundness & Source-Exclusion Claim Certifier"
+version: "1.0.0"
+date-released: "2026-12-17"
+type: software
+license:
+  - MIT
+  - CC0-1.0
+repository-code: "https://github.com/inSeas0n/statcert-frontier"
+url: "https://jordanendres.com"
+authors:
+  - family-names: "Endres"
+    given-names: "Jordan D."
+    email: "jdendres93@gmail.com"
+    orcid: "https://orcid.org/0009-0007-1081-324X"
+keywords:
+  - statistical-verification
+  - study-design-types
+  - blind-holdout
+  - e-values
+  - ville-inequality
+  - simon-two-stage
+  - cluster-bootstrap
+  - datamarking
+  - lean4
+  - z3
+  - avx-512
+abstract: >-
+  StatCert is a strictly 0-B-GPU proof-carrying statistical study-design and
+  claim certifier enforcing linear single-shot blind-holdout conservation and
+  epistemic-tier monotonicity (ST1), anytime-valid finite-space Ville
+  supermartingale and exact rational Simon two-stage Type-I soundness (ST2),
+  weighted e-Bonferroni/e-LOND alpha-spending and cluster-ID DEFF deduplication
+  (ST3), matched-denominator subgroup non-regression and thin-support
+  invariants (ST4), and datamarked source-exclusion provenance non-interference
+  (ST5). It unites a 6-module Pure-Init Lean 4.37.0 proof tower with Palomar
+  Challenge.lean audit artifacts, a Z3/SymPy exact symbolic verifier, and a
+  zero-dependency zero-FMA C++20/AVX-512 deterministic paired cluster-bootstrap
+  and e-value trajectory DLL with 3-way golden-vector semantic-fidelity parity.

@@ -1,0 +1,62 @@
+{
+  "schema_version": "palomar-comparator-v1",
+  "challenge_module": "Challenge",
+  "solution_module": "StatCert",
+  "theorem_names": [
+    "StatCert.StudyDesignIR.st1_epistemic_tier_monotonicity",
+    "StatCert.StudyDesignIR.tier_escalation_cited_to_proved_impossible",
+    "StatCert.StudyDesignIR.st1_linear_holdout_soundness",
+    "StatCert.StudyDesignIR.single_eval_consumes_budget",
+    "StatCert.StudyDesignIR.bug1_double_peek_refuted",
+    "StatCert.VilleAndSimon.st2_ville_anytime_valid_soundness",
+    "StatCert.VilleAndSimon.martingale_product_closure",
+    "StatCert.VilleAndSimon.optional_stopping_closure",
+    "StatCert.VilleAndSimon.st2_simon_typeI_sound",
+    "StatCert.VilleAndSimon.simon1989_optimal_p05_p25_certified",
+    "StatCert.VilleAndSimon.bug2_two_look_optional_stopping_fwer",
+    "StatCert.VilleAndSimon.bug2_running_max_breaks_evalue",
+    "StatCert.MultipleTestingAndCluster.st3_elond_fwer_soundness",
+    "StatCert.MultipleTestingAndCluster.st3_deff_deduplicated_eq_one",
+    "StatCert.MultipleTestingAndCluster.st3_deff_strictly_gt_one_when_duplicated",
+    "StatCert.MultipleTestingAndCluster.bug3_cluster_pseudoreplication_refuted",
+    "StatCert.MultipleTestingAndCluster.dedupClusterIds_nodup",
+    "StatCert.SubgroupAndDenominator.st4_matched_denominator_nonregression",
+    "StatCert.SubgroupAndDenominator.bug4a_simpson_denominator_shift_refuted",
+    "StatCert.SubgroupAndDenominator.st4_thin_support_kept_in_total_denominator",
+    "StatCert.SubgroupAndDenominator.st4_nan_isolation_sound",
+    "StatCert.SourceExclusionDatamarking.st5_datamarking_noninterference_append",
+    "StatCert.SourceExclusionDatamarking.st5_verdict_grounded_in_trusted",
+    "StatCert.SourceExclusionDatamarking.bug4b_unfiltered_injection_flip_refuted",
+    "StatCert.GoldenAndChallenge.unified_certifier_sound",
+    "StatCert.GoldenAndChallenge.all_five_laws_jointly_inhabited"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true,
+  "lake_dir": "lean",
+  "lean_toolchain": "leanprover/lean4:v4.37.0",
+  "challenge_file": "lean/Challenge.lean",
+  "comparator_hash": "76fdc00677c7c1fc605fcdd3b4d33725cea012b8cd13f07c5e8359f364587cd6",
+  "file_sha256": {
+    "lean/Challenge.lean": "c6eb8183818735b06ebae6af7314766fbc34e44d4ea59142aed7de47a7ba9cb8",
+    "lean/StatCert.lean": "78f2f169d1d09d84ff30bf812e09fbd4521d990dd10969ef1d70b5a0c48d9d95",
+    "lean/lean-toolchain": "32041a819f6cae66777e74d0192fe085aca70cf6933c88130ce8a5a15166341e",
+    "lean/lakefile.toml": "9adc4ee33fb0ac65b24f405bb81036e5fb80cbb521c3ef0e12cf995401ba1aa3",
+    "lean/lake-manifest.json": "dd6858dc7c219c6d9584dbd3c60be753edaeeaf963af6aca496b3c5023054f1d"
+  },
+  "paranoid_kernel_receipt": {
+    "lean_check_level": "KERNEL_PARANOID",
+    "kernels_passed": [
+      "con-leche",
+      "con-ron",
+      "lean-kernel-challenge",
+      "leanchecker-paranoid",
+      "nanoda_bin"
+    ],
+    "paranoid_theorems_checked": 26,
+    "note": "100% Pure-Init Lean 4.37.0 (0 Mathlib, 0 Classical.choice); full NDJSON export of all 26 Challenge.lean theorems replays cleanly across leanchecker-paranoid, nanoda_bin, con-leche, and con-ron.",
+    "verify_command": "agy-verify publish-audit --repo statcert-frontier --check-staging-meta --paranoid --palomar-ready --pretty"
+  }
+}

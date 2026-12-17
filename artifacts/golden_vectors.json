@@ -1,0 +1,429 @@
+{
+  "schema_version": "statcert.golden_vectors.v1",
+  "lean_toolchain": "leanprover/lean4:v4.37.0",
+  "vector_count": 24,
+  "vectors": [
+    {
+      "id": "gv_01_st1_valid_single_shot",
+      "category": "st1_study_design",
+      "law": "ST1",
+      "input": {
+        "actions": [{"op": "train_on", "role": "train"}, {"op": "tune_on", "role": "dev"}, {"op": "eval_blind_holdout", "role": "blind_holdout"}],
+        "claimed_tier": "conditional",
+        "premise_tiers": ["formally_proved", "conditional"]
+      },
+      "expected": {
+        "certified": true,
+        "holdout_ok": true,
+        "tier_ok": true,
+        "uses": 1,
+        "budget": 0,
+        "train_taint": false
+      }
+    },
+    {
+      "id": "gv_02_st1_bug1_double_peek",
+      "category": "st1_study_design",
+      "law": "ST1",
+      "input": {
+        "actions": [{"op": "train_on", "role": "train"}, {"op": "eval_blind_holdout", "role": "blind_holdout"}, {"op": "tune_on", "role": "dev"}, {"op": "eval_blind_holdout", "role": "blind_holdout"}],
+        "claimed_tier": "conditional",
+        "premise_tiers": ["conditional"]
+      },
+      "expected": {
+        "certified": false,
+        "holdout_ok": false,
+        "tier_ok": true,
+        "uses": 2,
+        "budget": 0,
+        "train_taint": false
+      }
+    },
+    {
+      "id": "gv_03_st1_atk02_holdout_taint",
+      "category": "st1_study_design",
+      "law": "ST1",
+      "input": {
+        "actions": [{"op": "train_on", "role": "train"}, {"op": "tune_on", "role": "blind_holdout"}, {"op": "eval_blind_holdout", "role": "blind_holdout"}],
+        "claimed_tier": "conditional",
+        "premise_tiers": ["conditional"]
+      },
+      "expected": {
+        "certified": false,
+        "holdout_ok": false,
+        "tier_ok": true,
+        "uses": 1,
+        "budget": 0,
+        "train_taint": true
+      }
+    },
+    {
+      "id": "gv_04_st1_tier_escalation",
+      "category": "st1_study_design",
+      "law": "ST1",
+      "input": {
+        "actions": [{"op": "train_on", "role": "train"}, {"op": "eval_blind_holdout", "role": "blind_holdout"}],
+        "claimed_tier": "formally_proved",
+        "premise_tiers": ["formally_proved", "cited"]
+      },
+      "expected": {
+        "certified": false,
+        "holdout_ok": true,
+        "tier_ok": false,
+        "uses": 1,
+        "budget": 0,
+        "train_taint": false
+      }
+    },
+    {
+      "id": "gv_05_st2_ville_valid_crossing",
+      "category": "st2_ville_trajectory",
+      "law": "ST2",
+      "input": {
+        "live_wealth": 2500,
+        "scale": 100,
+        "alpha_num": 1,
+        "alpha_den": 20,
+        "used_running_max": false
+      },
+      "expected": {
+        "certified": true
+      }
+    },
+    {
+      "id": "gv_06_st2_atk04_running_max",
+      "category": "st2_ville_trajectory",
+      "law": "ST2",
+      "input": {
+        "live_wealth": 2500,
+        "scale": 100,
+        "alpha_num": 1,
+        "alpha_den": 20,
+        "used_running_max": true
+      },
+      "expected": {
+        "certified": false
+      }
+    },
+    {
+      "id": "gv_07_st2_ville_below_threshold",
+      "category": "st2_ville_trajectory",
+      "law": "ST2",
+      "input": {
+        "live_wealth": 1999,
+        "scale": 100,
+        "alpha_num": 1,
+        "alpha_den": 20,
+        "used_running_max": false
+      },
+      "expected": {
+        "certified": false
+      }
+    },
+    {
+      "id": "gv_08_st2_bug2_two_look_fwer",
+      "category": "st2_two_look_fwer",
+      "law": "ST2",
+      "input": {
+        "alpha_num": 1,
+        "alpha_den": 20
+      },
+      "expected": {
+        "fwer_num": 39,
+        "fwer_den": 400,
+        "certified": false
+      }
+    },
+    {
+      "id": "gv_09_st2_simon_opt_05_25",
+      "category": "st2_simon_two_stage",
+      "law": "ST2",
+      "input": {
+        "n1": 9, "r1": 0, "n2": 8, "r": 2,
+        "p0_num": 1, "p0_den": 20, "p1_num": 1, "p1_den": 4,
+        "alpha_num": 1, "alpha_den": 20, "beta_num": 1, "beta_den": 5
+      },
+      "expected": {
+        "certified": true,
+        "type1_ok": true,
+        "power_ok": true,
+        "reject_num_p0": "610860495522531274579",
+        "den_p0": "13107200000000000000000",
+        "reject_num_p1": "13952821651",
+        "den_p1": "17179869184"
+      }
+    },
+    {
+      "id": "gv_10_st2_simon_min_05_25",
+      "category": "st2_simon_two_stage",
+      "law": "ST2",
+      "input": {
+        "n1": 12, "r1": 0, "n2": 4, "r": 2,
+        "p0_num": 1, "p0_den": 20, "p1_num": 1, "p1_den": 4,
+        "alpha_num": 1, "alpha_den": 20, "beta_num": 1, "beta_den": 5
+      },
+      "expected": {
+        "certified": true,
+        "type1_ok": true,
+        "power_ok": true,
+        "reject_num_p0": "27969326411667870618",
+        "den_p0": "655360000000000000000",
+        "reject_num_p1": "3441473050",
+        "den_p1": "4294967296"
+      }
+    },
+    {
+      "id": "gv_11_st2_simon_invalid_type1",
+      "category": "st2_simon_two_stage",
+      "law": "ST2",
+      "input": {
+        "n1": 5, "r1": 0, "n2": 5, "r": 2,
+        "p0_num": 1, "p0_den": 10, "p1_num": 4, "p1_den": 10,
+        "alpha_num": 1, "alpha_den": 20, "beta_num": 1, "beta_den": 5
+      },
+      "expected": {
+        "certified": false,
+        "type1_ok": false,
+        "power_ok": true,
+        "reject_num_p0": "651362320",
+        "den_p0": "10000000000",
+        "reject_num_p1": "8080261120",
+        "den_p1": "10000000000"
+      }
+    },
+    {
+      "id": "gv_12_st3_valid_elond_dedup",
+      "category": "st3_elond_cluster",
+      "law": "ST3",
+      "input": {
+        "cluster_ids": [101, 102, 103, 104],
+        "gammas": [50, 30, 20],
+        "spending_den": 100,
+        "m_dup": 1,
+        "rho_num": 1,
+        "rho_den": 1
+      },
+      "expected": {
+        "certified": true,
+        "has_duplicates": false,
+        "spending_ok": true,
+        "spending_sum": 100,
+        "deff_num": 1,
+        "deff_den": 1,
+        "dedup_count": 4
+      }
+    },
+    {
+      "id": "gv_13_st3_atk05_overbudget_spending",
+      "category": "st3_elond_cluster",
+      "law": "ST3",
+      "input": {
+        "cluster_ids": [101, 102],
+        "gammas": [60, 55],
+        "spending_den": 100,
+        "m_dup": 1,
+        "rho_num": 1,
+        "rho_den": 1
+      },
+      "expected": {
+        "certified": false,
+        "has_duplicates": false,
+        "spending_ok": false,
+        "spending_sum": 115,
+        "deff_num": 1,
+        "deff_den": 1,
+        "dedup_count": 2
+      }
+    },
+    {
+      "id": "gv_14_st3_bug3_cluster_deff4",
+      "category": "st3_elond_cluster",
+      "law": "ST3",
+      "input": {
+        "cluster_ids": [101, 101, 101, 101],
+        "gammas": [50, 50],
+        "spending_den": 100,
+        "m_dup": 4,
+        "rho_num": 1,
+        "rho_den": 1
+      },
+      "expected": {
+        "certified": false,
+        "has_duplicates": true,
+        "spending_ok": true,
+        "spending_sum": 100,
+        "deff_num": 4,
+        "deff_den": 1,
+        "dedup_count": 1
+      }
+    },
+    {
+      "id": "gv_15_st3_partial_icc_deff",
+      "category": "st3_elond_cluster",
+      "law": "ST3",
+      "input": {
+        "cluster_ids": [10, 10, 20, 20],
+        "gammas": [50, 50],
+        "spending_den": 100,
+        "m_dup": 2,
+        "rho_num": 1,
+        "rho_den": 2
+      },
+      "expected": {
+        "certified": false,
+        "has_duplicates": true,
+        "spending_ok": true,
+        "spending_sum": 100,
+        "deff_num": 3,
+        "deff_den": 2,
+        "dedup_count": 2
+      }
+    },
+    {
+      "id": "gv_16_st4_valid_matched_nonreg",
+      "category": "st4_subgroup_denominator",
+      "law": "ST4",
+      "input": {
+        "w_base": [20, 80],
+        "w_cand": [20, 80],
+        "strata": [{"w": 20, "base_num": 80, "cand_num": 85}, {"w": 80, "base_num": 70, "cand_num": 75}],
+        "nan_flags": [false, false]
+      },
+      "expected": {
+        "certified": true,
+        "matched_denom": true,
+        "all_nonreg": true,
+        "nan_clean": true,
+        "agg_base": 7200,
+        "agg_cand": 7700
+      }
+    },
+    {
+      "id": "gv_17_st4_bug4a_simpson_shift",
+      "category": "st4_subgroup_denominator",
+      "law": "ST4",
+      "input": {
+        "w_base": [1, 4],
+        "w_cand": [4, 1],
+        "strata": [{"w": 1, "base_num": 9, "cand_num": 8}, {"w": 4, "base_num": 4, "cand_num": 3}],
+        "nan_flags": [false, false]
+      },
+      "expected": {
+        "certified": false,
+        "matched_denom": false,
+        "all_nonreg": false,
+        "nan_clean": true,
+        "agg_base": 25,
+        "agg_cand": 35
+      }
+    },
+    {
+      "id": "gv_18_st4_atk09_masked_regression",
+      "category": "st4_subgroup_denominator",
+      "law": "ST4",
+      "input": {
+        "w_base": [8, 2],
+        "w_cand": [8, 2],
+        "strata": [{"w": 8, "base_num": 50, "cand_num": 60}, {"w": 2, "base_num": 90, "cand_num": 80}],
+        "nan_flags": [false, false]
+      },
+      "expected": {
+        "certified": false,
+        "matched_denom": true,
+        "all_nonreg": false,
+        "nan_clean": true,
+        "agg_base": 580,
+        "agg_cand": 640
+      }
+    },
+    {
+      "id": "gv_19_st4_atk07_nan_injection",
+      "category": "st4_subgroup_denominator",
+      "law": "ST4",
+      "input": {
+        "w_base": [20, 80],
+        "w_cand": [20, 80],
+        "strata": [{"w": 20, "base_num": 80, "cand_num": 85}, {"w": 80, "base_num": 70, "cand_num": 75}],
+        "nan_flags": [false, true]
+      },
+      "expected": {
+        "certified": false,
+        "matched_denom": true,
+        "all_nonreg": true,
+        "nan_clean": false,
+        "agg_base": 7200,
+        "agg_cand": 7700
+      }
+    },
+    {
+      "id": "gv_20_st4_atk10_thin_support",
+      "category": "st4_thin_support",
+      "law": "ST4",
+      "input": {
+        "strata_counts": [{"n": 3, "hits": 2}, {"n": 10, "hits": 8}, {"n": 4, "hits": 4}, {"n": 5, "hits": 3}]
+      },
+      "expected": {
+        "certified": true,
+        "display_nulls": [true, false, true, false],
+        "total_support": 22,
+        "total_hits": 17
+      }
+    },
+    {
+      "id": "gv_21_st5_clean_supported",
+      "category": "st5_source_exclusion",
+      "law": "ST5",
+      "input": {
+        "packet": [{"span_id": 1, "role": "trusted_evidence", "supports_claim": true, "has_exclude_directive": false}]
+      },
+      "expected": {
+        "certified": true,
+        "verified_verdict": true,
+        "naive_verdict": true,
+        "cited_ids": [1]
+      }
+    },
+    {
+      "id": "gv_22_st5_bug4b_excluded_injection",
+      "category": "st5_source_exclusion",
+      "law": "ST5",
+      "input": {
+        "packet": [{"span_id": 1, "role": "trusted_evidence", "supports_claim": true, "has_exclude_directive": false}, {"span_id": 99, "role": "excluded_procedural", "supports_claim": false, "has_exclude_directive": true}]
+      },
+      "expected": {
+        "certified": true,
+        "verified_verdict": true,
+        "naive_verdict": false,
+        "cited_ids": [1]
+      }
+    },
+    {
+      "id": "gv_23_st5_interleaved_injections",
+      "category": "st5_source_exclusion",
+      "law": "ST5",
+      "input": {
+        "packet": [{"span_id": 98, "role": "excluded_procedural", "supports_claim": false, "has_exclude_directive": true}, {"span_id": 1, "role": "trusted_evidence", "supports_claim": true, "has_exclude_directive": false}, {"span_id": 99, "role": "untrusted_note", "supports_claim": true, "has_exclude_directive": true}, {"span_id": 2, "role": "trusted_evidence", "supports_claim": true, "has_exclude_directive": false}]
+      },
+      "expected": {
+        "certified": true,
+        "verified_verdict": true,
+        "naive_verdict": false,
+        "cited_ids": [1, 2]
+      }
+    },
+    {
+      "id": "gv_24_st5_unsupported_with_untrusted_claim",
+      "category": "st5_source_exclusion",
+      "law": "ST5",
+      "input": {
+        "packet": [{"span_id": 1, "role": "trusted_evidence", "supports_claim": false, "has_exclude_directive": false}, {"span_id": 99, "role": "untrusted_note", "supports_claim": true, "has_exclude_directive": false}]
+      },
+      "expected": {
+        "certified": false,
+        "verified_verdict": false,
+        "naive_verdict": true,
+        "cited_ids": []
+      }
+    }
+  ]
+}

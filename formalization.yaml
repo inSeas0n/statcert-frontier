@@ -1,0 +1,281 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
+version: "v0.4"
+
+project:
+  name: "StatCert: Proof-Carrying Study-Design Types, Blind-Holdout Linearity, Anytime-Valid e-Value/Ville Soundness & Source-Exclusion Claim Certifier"
+  description: >-
+    Pure Init-only Lean 4 (v4.37.0, 0 Mathlib) formalization proving all five core statistical
+    soundness laws (ST1-ST5, 60 public theorems across 6 modules, 0 Classical.choice, 0 sorryAx,
+    0 native_decide): linear blind-holdout single-shot conservation and epistemic-tier
+    monotonicity (StudyDesignIR), anytime-valid finite-space Ville optional-stopping soundness,
+    martingale product/optional-stopping closure, and exact rational Simon (1989) two-stage
+    Type-I/power certificates (VilleAndSimon), weighted e-Bonferroni/e-LOND FWER bounds and
+    cluster-ID deduplication DEFF = 1 + (m-1)*rho (MultipleTestingAndCluster), matched-denominator
+    subgroup non-regression hard gate, thin-support n < 5 null-display preservation, and NaN
+    isolation (SubgroupAndDenominator), datamarked source-exclusion provenance non-interference
+    (SourceExclusionDatamarking), and unified 5-law certifier soundness with joint inhabitation
+    (GoldenAndChallenge). Restated and axiom-pinned in lean/Challenge.lean (26 audited headline
+    theorems, strictly <= {propext, Quot.sound}) and paired with 10 failing negative controls
+    (lean/neg/) and Z3/SymPy + C++20/AVX-512 3-way golden-vector parity.
+  authors:
+    - "Jordan D. Endres"
+  responsible_maintainers:
+    - "Jordan D. Endres"
+  license: "MIT AND CC0-1.0"
+
+classification:
+  arxiv:
+    - "stat.ME"
+    - "cs.LO"
+    - "cs.LG"
+    - "cs.PL"
+  msc2020:
+    - "62L05"
+    - "62J15"
+    - "68V15"
+    - "68Q60"
+
+sources:
+  - title: "StatCert: Proof-Carrying Study-Design Types, Blind-Holdout Linearity, Anytime-Valid e-Value/Ville Soundness & Source-Exclusion Claim Certifier"
+    authors:
+      - "Jordan D. Endres"
+    id: "https://github.com/inSeas0n/statcert-frontier"
+    type: "software"
+    location: "lean/StatCert/ (Laws ST1-ST5 & BUG1-BUG4b Refutations)"
+    relationship: "formalizes"
+    license: "MIT"
+    author_endorsement: "participated"
+    note: "Version v1.0.0; Pure-Init Lean 4.37.0 proof tower paired with 3-way golden vectors (artifacts/golden_vectors.json)."
+
+related_formalizations:
+  - id: "https://github.com/pmhayden/passive-quantum-memory"
+    relationship: "other"
+    note: >-
+      Structural alignment with the Palomar minimal-import Challenge.lean, formalization.yaml
+      (v0.4), and comparator.json verification convention; mathematically independent statistical
+      study-design, Ville optional-stopping, cluster-DEFF, subgroup non-regression, and
+      datamarked provenance non-interference development using Pure-Init Lean 4.37.0.
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Gemini 4 Neon xHigh"
+      framework: "Antigravity"
+      tool_setup: "Pure-Init Lean 4.37.0 Lake build, #guard_msgs constructive axiom pinning, 10/10 failing negative controls, Z3/SymPy symbolic checks, and C++20/AVX-512 3-way golden-vector parity"
+      cost:
+        hardware: "CPU-only Lean 4.37.0 verification (0 B GPU)"
+  notes: >-
+    Research direction, proof architecture, and verification gates were directed and reviewed by
+    Jordan D. Endres with AI assistance from Gemini 4 Neon xHigh; all Lean 4.37.0 theorems,
+    negative controls, Z3/SymPy checks, and 3-way parity artifacts were independently
+    machine-checked. Independent research by Jordan D. Endres; not affiliated with, endorsed by,
+    sponsored by, or officially connected to Google LLC, Google DeepMind, Alphabet Inc., or
+    Springer Nature / Nature Portfolio.
+
+status:
+  scope: >-
+    Covers 8 positive Pure-Init Lean 4.37.0 library files (6 core theorem modules containing 60
+    public theorems plus umbrella StatCert.lean and minimal-import Challenge.lean; 0 sorry,
+    0 Mathlib, 0 Classical.choice) and 10 failing negative controls (lean/neg/). The minimal-import
+    Challenge.lean audits 26 headline theorems spanning ST1-ST5, BUG1-BUG4b refutations, Simon
+    (1989) two-stage certificates, and the unified 5-law certifier, all strictly constructive
+    (<= {propext, Quot.sound}).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Quot.sound"
+  lean_toolchain: "leanprover/lean4:v4.37.0"
+  challenge_file: "lean/Challenge.lean"
+  verification_command: "lake -d lean build && lake -d lean env lean -D warningAsError=true -D warn.sorry=true lean/VerifyAxioms.lean"
+  main_results:
+    - declaration: "StatCert.StudyDesignIR.st1_epistemic_tier_monotonicity"
+      file: "lean/StatCert/StudyDesignIR.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "comparator.json"
+    - declaration: "StatCert.StudyDesignIR.tier_escalation_cited_to_proved_impossible"
+      file: "lean/StatCert/StudyDesignIR.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "comparator.json"
+    - declaration: "StatCert.StudyDesignIR.st1_linear_holdout_soundness"
+      file: "lean/StatCert/StudyDesignIR.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+      comparator_config: "comparator.json"
+    - declaration: "StatCert.StudyDesignIR.single_eval_consumes_budget"
+      file: "lean/StatCert/StudyDesignIR.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "comparator.json"
+    - declaration: "StatCert.StudyDesignIR.bug1_double_peek_refuted"
+      file: "lean/StatCert/StudyDesignIR.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "comparator.json"
+    - declaration: "StatCert.VilleAndSimon.st2_ville_anytime_valid_soundness"
+      file: "lean/StatCert/VilleAndSimon.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+      comparator_config: "comparator.json"
+    - declaration: "StatCert.VilleAndSimon.martingale_product_closure"
+      file: "lean/StatCert/VilleAndSimon.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+      comparator_config: "comparator.json"
+    - declaration: "StatCert.VilleAndSimon.optional_stopping_closure"
+      file: "lean/StatCert/VilleAndSimon.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "StatCert.VilleAndSimon.st2_simon_typeI_sound"
+      file: "lean/StatCert/VilleAndSimon.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+      comparator_config: "comparator.json"
+    - declaration: "StatCert.VilleAndSimon.simon1989_optimal_p05_p25_certified"
+      file: "lean/StatCert/VilleAndSimon.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "comparator.json"
+    - declaration: "StatCert.VilleAndSimon.bug2_two_look_optional_stopping_fwer"
+      file: "lean/StatCert/VilleAndSimon.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "comparator.json"
+    - declaration: "StatCert.VilleAndSimon.bug2_running_max_breaks_evalue"
+      file: "lean/StatCert/VilleAndSimon.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+      comparator_config: "comparator.json"
+    - declaration: "StatCert.MultipleTestingAndCluster.st3_elond_fwer_soundness"
+      file: "lean/StatCert/MultipleTestingAndCluster.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+      comparator_config: "comparator.json"
+    - declaration: "StatCert.MultipleTestingAndCluster.st3_deff_deduplicated_eq_one"
+      file: "lean/StatCert/MultipleTestingAndCluster.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "comparator.json"
+    - declaration: "StatCert.MultipleTestingAndCluster.st3_deff_strictly_gt_one_when_duplicated"
+      file: "lean/StatCert/MultipleTestingAndCluster.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "comparator.json"
+    - declaration: "StatCert.MultipleTestingAndCluster.bug3_cluster_pseudoreplication_refuted"
+      file: "lean/StatCert/MultipleTestingAndCluster.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "comparator.json"
+    - declaration: "StatCert.MultipleTestingAndCluster.dedupClusterIds_nodup"
+      file: "lean/StatCert/MultipleTestingAndCluster.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "comparator.json"
+    - declaration: "StatCert.SubgroupAndDenominator.st4_matched_denominator_nonregression"
+      file: "lean/StatCert/SubgroupAndDenominator.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+      comparator_config: "comparator.json"
+    - declaration: "StatCert.SubgroupAndDenominator.bug4a_simpson_denominator_shift_refuted"
+      file: "lean/StatCert/SubgroupAndDenominator.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "comparator.json"
+    - declaration: "StatCert.SubgroupAndDenominator.st4_thin_support_kept_in_total_denominator"
+      file: "lean/StatCert/SubgroupAndDenominator.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "comparator.json"
+    - declaration: "StatCert.SubgroupAndDenominator.st4_nan_isolation_sound"
+      file: "lean/StatCert/SubgroupAndDenominator.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+      comparator_config: "comparator.json"
+    - declaration: "StatCert.SourceExclusionDatamarking.st5_datamarking_noninterference_append"
+      file: "lean/StatCert/SourceExclusionDatamarking.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+      comparator_config: "comparator.json"
+    - declaration: "StatCert.SourceExclusionDatamarking.st5_verdict_grounded_in_trusted"
+      file: "lean/StatCert/SourceExclusionDatamarking.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "comparator.json"
+    - declaration: "StatCert.SourceExclusionDatamarking.bug4b_unfiltered_injection_flip_refuted"
+      file: "lean/StatCert/SourceExclusionDatamarking.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "comparator.json"
+    - declaration: "StatCert.GoldenAndChallenge.unified_certifier_sound"
+      file: "lean/StatCert/GoldenAndChallenge.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+      comparator_config: "comparator.json"
+    - declaration: "StatCert.GoldenAndChallenge.all_five_laws_jointly_inhabited"
+      file: "lean/StatCert/GoldenAndChallenge.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "comparator.json"
+
+fidelity:
+  divergences: >-
+    All 60 public theorems (and 26 Challenge.lean headline theorems) in StatCert are 100%
+    Pure-Init constructive (0 Mathlib, 0 Classical.choice, 0 float axioms), formalized over exact
+    Nat scaled-integer probability weights, exact rational binomial sums, and algebraic
+    datamarked provenance spans. Continuous floating-point paired cluster-bootstrap resampling,
+    Z3/SymPy nonlinear/rational checks, read-only Channel-1 local telemetry audits, and
+    12-attack red-team end-to-end checks are verified outside Lean via 3-way golden-vector
+    differential testing (EmitGoldenVectors.lean -> artifacts/golden_vectors.json).
+
+review:
+  status: "author-verified"
+  notes: >-
+    Verified end-to-end via Pure-Init Lean 4.37.0 Lake build (21 jobs, 0 sorry, 0 warnings),
+    strict Challenge.lean #guard_msgs constructive axiom pinning (26/26 theorems <= {propext,
+    Quot.sound}, 0 Classical.choice), VerifyAxioms.lean (60/60 theorems constructive), 10/10
+    failing negative controls (lean/neg/), Z3/SymPy symbolic checks, and 3-way golden-vector
+    semantic-fidelity parity across Lean 4.37.0, Python/Z3/Rational, and C++20/AVX-512.
+
+alignment:
+  namespace: "StatCert"
+  statements:
+    - source: "Law ST1 (Linear Blind-Holdout Conservation, Epistemic-Tier Monotonicity & BUG1 Refutation)"
+      lean: "StatCert.StudyDesignIR.{st1_epistemic_tier_monotonicity,tier_escalation_cited_to_proved_impossible,st1_linear_holdout_soundness,single_eval_consumes_budget,bug1_double_peek_refuted}"
+      file: "lean/StatCert/StudyDesignIR.lean"
+      status: "Proved"
+    - source: "Law ST2 (Anytime-Valid Ville Optional-Stopping, Simon Two-Stage Soundness & BUG2 Refutations)"
+      lean: "StatCert.VilleAndSimon.{st2_ville_anytime_valid_soundness,martingale_product_closure,optional_stopping_closure,st2_simon_typeI_sound,simon1989_optimal_p05_p25_certified,bug2_two_look_optional_stopping_fwer,bug2_running_max_breaks_evalue}"
+      file: "lean/StatCert/VilleAndSimon.lean"
+      status: "Proved"
+    - source: "Law ST3 (Weighted e-Bonferroni/e-LOND FWER, Cluster DEFF=1 Deduplication & BUG3 Refutation)"
+      lean: "StatCert.MultipleTestingAndCluster.{st3_elond_fwer_soundness,st3_deff_deduplicated_eq_one,st3_deff_strictly_gt_one_when_duplicated,bug3_cluster_pseudoreplication_refuted,dedupClusterIds_nodup}"
+      file: "lean/StatCert/MultipleTestingAndCluster.lean"
+      status: "Proved"
+    - source: "Law ST4 (Matched-Denominator Subgroup Non-Regression, Thin-Support Null Display, NaN Gate & BUG4a Refutation)"
+      lean: "StatCert.SubgroupAndDenominator.{st4_matched_denominator_nonregression,bug4a_simpson_denominator_shift_refuted,st4_thin_support_kept_in_total_denominator,st4_nan_isolation_sound}"
+      file: "lean/StatCert/SubgroupAndDenominator.lean"
+      status: "Proved"
+    - source: "Law ST5 (Datamarked Source-Exclusion Provenance Non-Interference, Grounded Citations & BUG4b Refutation)"
+      lean: "StatCert.SourceExclusionDatamarking.{st5_datamarking_noninterference_append,st5_verdict_grounded_in_trusted,bug4b_unfiltered_injection_flip_refuted}"
+      file: "lean/StatCert/SourceExclusionDatamarking.lean"
+      status: "Proved"
+    - source: "Unified 5-Law Certifier Soundness & Joint Non-Vacuity Inhabitation"
+      lean: "StatCert.GoldenAndChallenge.{unified_certifier_sound,all_five_laws_jointly_inhabited}"
+      file: "lean/StatCert/GoldenAndChallenge.lean"
+      status: "Proved"

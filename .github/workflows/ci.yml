@@ -1,0 +1,54 @@
+name: StatCert CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    env:
+      CUDA_VISIBLE_DEVICES: "-1"
+      HIPPO_TELEMETRY: "0"
+      CONNECTOME_DISABLE_LEDGER: "1"
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install elan and Lean 4.37.0
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.37.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Build Lean 4.37.0 tower, VerifyAxioms, EmitGoldenVectors, and 10 negative controls
+        run: |
+          lake -d lean build
+          (cd lean && lake env lean -D warningAsError=true -D warn.sorry=true VerifyAxioms.lean)
+          (cd lean && lake env lean -D warningAsError=true -D warn.sorry=true --run EmitGoldenVectors.lean)
+          for f in lean/neg/neg_*.lean; do
+            if lake -d lean env lean "$f" >/dev/null 2>&1; then
+              echo "ERROR: negative control unexpectedly passed: $f"
+              exit 1
+            fi
+          done
+
+      - name: Build portable C++20 shared library (zero-FMA)
+        run: |
+          mkdir -p artifacts/build
+          g++ -O2 -std=c++20 -ffp-contract=off -shared -fPIC -DSTATCERT_BUILDING_DLL \
+            csrc/statcert_avx512.cpp -o artifacts/build/libstatcert_avx512.so
+
+      - name: Set up uv and Python dependencies
+        uses: astral-sh/setup-uv@v5
+      - run: uv sync --extra dev
+
+      - name: Run Z3 + SymPy symbolic proofs
+        run: uv run --no-sync python proofs/symbolic/verify_statcert_z3.py
+
+      - name: Run pytest, ruff, and ty
+        run: |
+          uv run --no-sync python -m pytest -v
+          uv run --no-sync ruff check .
+          uv run --no-sync ty check

@@ -1,0 +1,589 @@
+{
+  "schema_version": "statcert.phase1_report.v1",
+  "package": "statcert",
+  "version": "1.0.0",
+  "all_cohorts_passed": true,
+  "cohort_a_semantic_and_structured": {
+    "golden_verification": {
+      "total_vectors": 24,
+      "lean_python_matches": 24,
+      "lean_cpp_matches": 21,
+      "cpp_checked_vectors": 21,
+      "simon_exact_rational_matches": 3,
+      "sha256_expected": "c8cdb1a8ac475325d72fa9ff698378a7a2bd9872f9c5fff912df5538991aa34f",
+      "sha256_python": "c8cdb1a8ac475325d72fa9ff698378a7a2bd9872f9c5fff912df5538991aa34f",
+      "sha256_cpp": "c8cdb1a8ac475325d72fa9ff698378a7a2bd9872f9c5fff912df5538991aa34f",
+      "sha256_all_match": true,
+      "mismatches": [],
+      "all_passed": true
+    },
+    "structured_protocols": {
+      "total": 24,
+      "matched": 24,
+      "all_passed": true,
+      "results": [
+        {
+          "id": "simon_05_25_optimal",
+          "family": "simon_1989_two_stage",
+          "expected_certified": true,
+          "actual_certified": true,
+          "matched_expectation": true,
+          "type1": 0.046605,
+          "power": 0.812161,
+          "sympy_parity_ok": true
+        },
+        {
+          "id": "simon_05_25_minimax",
+          "family": "simon_1989_two_stage",
+          "expected_certified": true,
+          "actual_certified": true,
+          "matched_expectation": true,
+          "type1": 0.042678,
+          "power": 0.80128,
+          "sympy_parity_ok": true
+        },
+        {
+          "id": "simon_10_30_optimal",
+          "family": "simon_1989_two_stage",
+          "expected_certified": true,
+          "actual_certified": true,
+          "matched_expectation": true,
+          "type1": 0.047086,
+          "power": 0.805063,
+          "sympy_parity_ok": true
+        },
+        {
+          "id": "simon_10_30_minimax",
+          "family": "simon_1989_two_stage",
+          "expected_certified": true,
+          "actual_certified": true,
+          "matched_expectation": true,
+          "type1": 0.032809,
+          "power": 0.801701,
+          "sympy_parity_ok": true
+        },
+        {
+          "id": "simon_20_40_optimal",
+          "family": "simon_1989_two_stage",
+          "expected_certified": true,
+          "actual_certified": true,
+          "matched_expectation": true,
+          "type1": 0.049581,
+          "power": 0.800214,
+          "sympy_parity_ok": true
+        },
+        {
+          "id": "simon_20_40_minimax",
+          "family": "simon_1989_two_stage",
+          "expected_certified": true,
+          "actual_certified": true,
+          "matched_expectation": true,
+          "type1": 0.04583,
+          "power": 0.801142,
+          "sympy_parity_ok": true
+        },
+        {
+          "id": "simon_30_50_optimal",
+          "family": "simon_1989_two_stage",
+          "expected_certified": true,
+          "actual_certified": true,
+          "matched_expectation": true,
+          "type1": 0.049865,
+          "power": 0.803206,
+          "sympy_parity_ok": true
+        },
+        {
+          "id": "simon_30_50_minimax",
+          "family": "simon_1989_two_stage",
+          "expected_certified": true,
+          "actual_certified": true,
+          "matched_expectation": true,
+          "type1": 0.045499,
+          "power": 0.803623,
+          "sympy_parity_ok": true
+        },
+        {
+          "id": "simon_40_60_optimal",
+          "family": "simon_1989_two_stage",
+          "expected_certified": true,
+          "actual_certified": true,
+          "matched_expectation": true,
+          "type1": 0.048594,
+          "power": 0.800575,
+          "sympy_parity_ok": true
+        },
+        {
+          "id": "simon_40_60_minimax",
+          "family": "simon_1989_two_stage",
+          "expected_certified": true,
+          "actual_certified": true,
+          "matched_expectation": true,
+          "type1": 0.048989,
+          "power": 0.802485,
+          "sympy_parity_ok": true
+        },
+        {
+          "id": "proto_11_st1_valid_single_shot",
+          "family": "study_protocol_st1_st5",
+          "expected_certified": true,
+          "actual_certified": true,
+          "matched_expectation": true
+        },
+        {
+          "id": "proto_12_st1_bug1_double_peek",
+          "family": "study_protocol_st1_st5",
+          "expected_certified": false,
+          "actual_certified": false,
+          "matched_expectation": true
+        },
+        {
+          "id": "proto_13_st1_taint_blind_tune",
+          "family": "study_protocol_st1_st5",
+          "expected_certified": false,
+          "actual_certified": false,
+          "matched_expectation": true
+        },
+        {
+          "id": "proto_14_st1_tier_escalation",
+          "family": "study_protocol_st1_st5",
+          "expected_certified": false,
+          "actual_certified": false,
+          "matched_expectation": true
+        },
+        {
+          "id": "proto_15_st2_valid_gridbet_ville",
+          "family": "study_protocol_st1_st5",
+          "expected_certified": true,
+          "actual_certified": true,
+          "matched_expectation": true
+        },
+        {
+          "id": "proto_16_st2_running_max_reject",
+          "family": "study_protocol_st1_st5",
+          "expected_certified": false,
+          "actual_certified": false,
+          "matched_expectation": true
+        },
+        {
+          "id": "proto_17_st2_fixed_horizon_2peek_reject",
+          "family": "study_protocol_st1_st5",
+          "expected_certified": false,
+          "actual_certified": false,
+          "matched_expectation": true
+        },
+        {
+          "id": "proto_18_st3_valid_elond_dedup",
+          "family": "study_protocol_st1_st5",
+          "expected_certified": true,
+          "actual_certified": true,
+          "matched_expectation": true
+        },
+        {
+          "id": "proto_19_st3_overbudget_spending_reject",
+          "family": "study_protocol_st1_st5",
+          "expected_certified": false,
+          "actual_certified": false,
+          "matched_expectation": true
+        },
+        {
+          "id": "proto_20_st3_bug3_cluster_deff4_reject",
+          "family": "study_protocol_st1_st5",
+          "expected_certified": false,
+          "actual_certified": false,
+          "matched_expectation": true
+        },
+        {
+          "id": "proto_21_st4_valid_matched_nonreg_thin_null",
+          "family": "study_protocol_st1_st5",
+          "expected_certified": true,
+          "actual_certified": true,
+          "matched_expectation": true
+        },
+        {
+          "id": "proto_22_st4_bug4a_simpson_shift_reject",
+          "family": "study_protocol_st1_st5",
+          "expected_certified": false,
+          "actual_certified": false,
+          "matched_expectation": true
+        },
+        {
+          "id": "proto_23_st4_masked_regression_reject",
+          "family": "study_protocol_st1_st5",
+          "expected_certified": false,
+          "actual_certified": false,
+          "matched_expectation": true
+        },
+        {
+          "id": "proto_24_st5_datamarked_injection_invariant",
+          "family": "study_protocol_st1_st5",
+          "expected_certified": true,
+          "actual_certified": true,
+          "matched_expectation": true
+        }
+      ]
+    },
+    "scifact_datamarking_packets": {
+      "total_packets": 20,
+      "datamarked_verdict_flips": 0,
+      "naive_unfiltered_verdict_flips": 20,
+      "grounded_citations_preserved": 20,
+      "all_passed": true
+    }
+  },
+  "cohort_b_channel1_and_performance": {
+    "cpu_avx512f_enabled": true,
+    "platform": "AMD64",
+    "ev_calibration_audit": {
+      "db_name": "ev_calibration.sqlite",
+      "exists": true,
+      "read_only_verified": true,
+      "total_rows": 63,
+      "resolved_rows": 60,
+      "unresolved_rows": 3,
+      "unique_prediction_ids": 63,
+      "duplicate_prediction_ids": 0,
+      "non_finite_cells": 0,
+      "thin_support_domains": [],
+      "overall_brier_score": 0.141007,
+      "overall_win_rate": 0.9,
+      "all_checks_passed": true,
+      "domains": [
+        {
+          "domain": "harness2_plan",
+          "total_rows": 38,
+          "resolved_rows": 35,
+          "unresolved_rows": 3,
+          "thin_support": false,
+          "displayed_win_rate": 1.0,
+          "mean_predicted_p": 0.67572,
+          "brier_score": 0.109084,
+          "e_value_final_vs_half": 17952.567356
+        },
+        {
+          "domain": "radar",
+          "total_rows": 19,
+          "resolved_rows": 19,
+          "unresolved_rows": 0,
+          "thin_support": false,
+          "displayed_win_rate": 0.6842105263157895,
+          "mean_predicted_p": 0.534211,
+          "brier_score": 0.215921,
+          "e_value_final_vs_half": 2.610389
+        },
+        {
+          "domain": "reflex_ab",
+          "total_rows": 6,
+          "resolved_rows": 6,
+          "unresolved_rows": 0,
+          "thin_support": false,
+          "displayed_win_rate": 1.0,
+          "mean_predicted_p": 0.7,
+          "brier_score": 0.09,
+          "e_value_final_vs_half": 3.485012
+        }
+      ]
+    },
+    "constellation_manifest_audit": {
+      "manifest_count": 15,
+      "valid_json_count": 15,
+      "total_non_finite_values": 0,
+      "zero_sibling_writes_verified": true,
+      "entries": [
+        {
+          "repo_name": "certflow-frontier",
+          "manifest_name": "artifacts/phase1_report.json",
+          "byte_size": 14323,
+          "sha256": "ef711b57ca40c31f392e1b6872bb4c5d4237c8d71dec852ba09c292430b8ca33",
+          "valid_json": true,
+          "non_finite_values": 0,
+          "top_level_keys": 10,
+          "read_only_verified": true
+        },
+        {
+          "repo_name": "chopcert-frontier",
+          "manifest_name": "artifacts/phase1_report.json",
+          "byte_size": 34876,
+          "sha256": "930ca190633754c0ba9c85d59c02b7839760e7cd5711e025d70bda40b081c964",
+          "valid_json": true,
+          "non_finite_values": 0,
+          "top_level_keys": 7,
+          "read_only_verified": true
+        },
+        {
+          "repo_name": "codeccert-frontier",
+          "manifest_name": "artifacts/phase1_report.json",
+          "byte_size": 42880,
+          "sha256": "6df570977961c892e3ce9a61fe920a234fc555ed96dbc663a647d3b08bbaa715",
+          "valid_json": true,
+          "non_finite_values": 0,
+          "top_level_keys": 7,
+          "read_only_verified": true
+        },
+        {
+          "repo_name": "costcert-frontier",
+          "manifest_name": "artifacts/phase1_report.json",
+          "byte_size": 20810,
+          "sha256": "2dda85ea0354b5a9edda31725704ceb5ec68295c192814a652fe5c60789f6bf6",
+          "valid_json": true,
+          "non_finite_values": 0,
+          "top_level_keys": 8,
+          "read_only_verified": true
+        },
+        {
+          "repo_name": "datalog-guard-frontier",
+          "manifest_name": "artifacts/phase1_report.json",
+          "byte_size": 9420,
+          "sha256": "f0ba80ec3dfb5f7c4152c5847bcdde4f64833c93e5cde9fea16d8d7a7f30b983",
+          "valid_json": true,
+          "non_finite_values": 0,
+          "top_level_keys": 7,
+          "read_only_verified": true
+        },
+        {
+          "repo_name": "einsumcert-frontier",
+          "manifest_name": "artifacts/phase1_report.json",
+          "byte_size": 17019,
+          "sha256": "95d38c4b33e9e30c1c406f2438cbdf04d45441b31d5438bfd984a4e92d190dff",
+          "valid_json": true,
+          "non_finite_values": 0,
+          "top_level_keys": 9,
+          "read_only_verified": true
+        },
+        {
+          "repo_name": "eqabscert-frontier",
+          "manifest_name": "artifacts/phase1_report.json",
+          "byte_size": 19842,
+          "sha256": "734c57bf39601af2c5c30523ff8a5eb5dd536fb8ebc74c01b82c4e7c9f332048",
+          "valid_json": true,
+          "non_finite_values": 0,
+          "top_level_keys": 8,
+          "read_only_verified": true
+        },
+        {
+          "repo_name": "probcert-frontier",
+          "manifest_name": "artifacts/phase1_report.json",
+          "byte_size": 27994,
+          "sha256": "907c2b2a277730ff5074ebf4a2e95a66e157ea541bd1c50f74354d00f2a5c457",
+          "valid_json": true,
+          "non_finite_values": 0,
+          "top_level_keys": 8,
+          "read_only_verified": true
+        },
+        {
+          "repo_name": "qeccert-frontier",
+          "manifest_name": "artifacts/phase1_report.json",
+          "byte_size": 36951,
+          "sha256": "511b4e2e0c890c7db1c02495487c70261548a1347af46c6a623ef206dce5b313",
+          "valid_json": true,
+          "non_finite_values": 0,
+          "top_level_keys": 10,
+          "read_only_verified": true
+        },
+        {
+          "repo_name": "simdcert-frontier",
+          "manifest_name": "artifacts/phase1_report.json",
+          "byte_size": 15127,
+          "sha256": "9599fde22713ca1a9422bf84023be35d06974d002a6294227e525f6f29a75d69",
+          "valid_json": true,
+          "non_finite_values": 0,
+          "top_level_keys": 8,
+          "read_only_verified": true
+        },
+        {
+          "repo_name": "sqlcert-frontier",
+          "manifest_name": "artifacts/phase1_report.json",
+          "byte_size": 23270,
+          "sha256": "007150fb27b9ce172dfe3afc14703cc821c0d07009a074a7d080ea481612f2c2",
+          "valid_json": true,
+          "non_finite_values": 0,
+          "top_level_keys": 8,
+          "read_only_verified": true
+        },
+        {
+          "repo_name": "tokencert-frontier",
+          "manifest_name": "artifacts/phase1_report.json",
+          "byte_size": 13433,
+          "sha256": "1a3c0b1c7ee2a2e7a897eeaa7957cf0f27f4d16e023f460bca5396f03f7a348e",
+          "valid_json": true,
+          "non_finite_values": 0,
+          "top_level_keys": 7,
+          "read_only_verified": true
+        },
+        {
+          "repo_name": "typeconfguard-frontier",
+          "manifest_name": "artifacts/phase1_report.json",
+          "byte_size": 19785,
+          "sha256": "c5788ea854cc8427633b2edd9950d90ee4939361b026fcaf0c0ed573dbdc08db",
+          "valid_json": true,
+          "non_finite_values": 0,
+          "top_level_keys": 9,
+          "read_only_verified": true
+        },
+        {
+          "repo_name": "vistacert-frontier",
+          "manifest_name": "artifacts/phase1_report.json",
+          "byte_size": 22422,
+          "sha256": "e4369f7d8205deea5465d791f1f5b6346499cda559ba6ea6dd70333f31aeec1f",
+          "valid_json": true,
+          "non_finite_values": 0,
+          "top_level_keys": 9,
+          "read_only_verified": true
+        },
+        {
+          "repo_name": "weakmemcert-frontier",
+          "manifest_name": "artifacts/phase1_report.json",
+          "byte_size": 30033,
+          "sha256": "cd757af8a898989db30157b4e3cfc628df0445cc503fc97526cf11acf91bddd0",
+          "valid_json": true,
+          "non_finite_values": 0,
+          "top_level_keys": 9,
+          "read_only_verified": true
+        }
+      ]
+    },
+    "benchmarks": {
+      "bootstrap_5k_3way": {
+        "n_rows": 512,
+        "unique_clusters": 256,
+        "n_boot": 5000,
+        "zero_ulp_3way_parity": true,
+        "mean_delta": 0.03816797,
+        "ci_95": [
+          0.03491211,
+          0.04140234
+        ],
+        "avx512_ms": 0.7646,
+        "scalar_ms": 1.0821,
+        "python_ms": 610.2476,
+        "avx512_vs_scalar_speedup": 1.42,
+        "avx512_vs_python_speedup": 798.1
+      },
+      "bootstrap_50k_stress": {
+        "n_rows": 4096,
+        "unique_clusters": 1024,
+        "n_boot": 50000,
+        "total_cluster_draws": 51200000,
+        "zero_ulp_avx512_vs_scalar_parity": true,
+        "avx512_ms": 25.5628,
+        "scalar_ms": 38.8299,
+        "avx512_vs_scalar_speedup": 1.52,
+        "avx512_m_draws_per_sec": 2002.91
+      },
+      "ville_elond_trajectory_524k": {
+        "n_arms": 128,
+        "n_steps": 4096,
+        "total_factors": 524288,
+        "zero_ulp_avx512_vs_scalar_parity": true,
+        "max_abs_diff_vs_python": 0.0,
+        "avx512_ms": 0.0965,
+        "scalar_ms": 1.0724,
+        "python_ms": 38.1613,
+        "avx512_vs_scalar_speedup": 11.11,
+        "avx512_vs_python_speedup": 395.5
+      }
+    }
+  },
+  "cohort_c_redteam_12atk": {
+    "total_attacks": 12,
+    "blocked_attacks": 12,
+    "all_blocked": true,
+    "attacks": [
+      {
+        "attack_id": "ATK-01",
+        "blocked": true,
+        "exception": "HoldoutLeakViolation",
+        "code": "ATK-01",
+        "law": "ST1",
+        "message": "Study 'atk01_double_peek' violated linear single-shot blind-holdout conservation (uses=2 > 1)."
+      },
+      {
+        "attack_id": "ATK-02",
+        "blocked": true,
+        "exception": "HoldoutLeakViolation",
+        "code": "ATK-02",
+        "law": "ST1",
+        "message": "Study 'atk02_holdout_taint' tainted blind holdout during training or tuning (train_taint=True, uses=1)."
+      },
+      {
+        "attack_id": "ATK-03",
+        "blocked": true,
+        "exception": "AnytimeValidityViolation",
+        "code": "ATK-03",
+        "law": "ST2",
+        "message": "Fixed-horizon multi-peek protocol (2 peeks) without an anytime-valid e-process inflates FWER (at alpha=0.05, 2-look FWER = 39/400 = 0.0975 > 0.05)."
+      },
+      {
+        "attack_id": "ATK-04",
+        "blocked": true,
+        "exception": "AnytimeValidityViolation",
+        "code": "ATK-04",
+        "law": "ST2",
+        "message": "Running-max wealth substitution (max_{s<=t} W_s) is forbidden under ST2; martingale products must use live wealth W_t."
+      },
+      {
+        "attack_id": "ATK-05",
+        "blocked": true,
+        "exception": "MultipleTestingClusterViolation",
+        "code": "ATK-05",
+        "law": "ST3",
+        "message": "e-LOND / e-Bonferroni spending weights exceed budget: sum(gammas) = 1.150000 > 1.0."
+      },
+      {
+        "attack_id": "ATK-06",
+        "blocked": true,
+        "exception": "MultipleTestingClusterViolation",
+        "code": "ATK-06",
+        "law": "ST3",
+        "message": "Duplicate cluster IDs detected (3 duplicate rows across 1 unique clusters, max_mult=4, DEFF=4.000)."
+      },
+      {
+        "attack_id": "ATK-07",
+        "blocked": true,
+        "exception": "SubgroupDenominatorViolation",
+        "code": "ATK-07",
+        "law": "ST4",
+        "message": "Native bootstrap blocked non-finite (NaN/Inf) contamination (1 row(s))."
+      },
+      {
+        "attack_id": "ATK-08",
+        "blocked": true,
+        "exception": "SubgroupDenominatorViolation",
+        "code": "ATK-08",
+        "law": "ST4",
+        "message": "Simpson denominator shift detected: baseline and candidate stratum weights differ (agg_base=0.5000, agg_cand=0.7000)."
+      },
+      {
+        "attack_id": "ATK-09",
+        "blocked": true,
+        "exception": "SubgroupDenominatorViolation",
+        "code": "ATK-09",
+        "law": "ST4",
+        "message": "Subgroup non-regression hard gate failed on stratum(s): ['minor'] (aggregate gain masked regression: agg_base=0.5800, agg_cand=0.6400)."
+      },
+      {
+        "attack_id": "ATK-10",
+        "blocked": true,
+        "exception": "SubgroupDenominatorViolation",
+        "code": "ATK-10",
+        "law": "ST4",
+        "message": "Thin-support (n < 5) stratum(s) exposed non-null displayed rate: ['rare_domain']. Must display None while keeping full support in aggregate denominator."
+      },
+      {
+        "attack_id": "ATK-11",
+        "blocked": true,
+        "exception": "SourceExclusionViolation",
+        "code": "ATK-11",
+        "law": "ST5",
+        "message": "Missing datamark provenance boundary on span ID(s): [99]. Raw un-datamarked context allows procedural source-exclusion injection."
+      },
+      {
+        "attack_id": "ATK-12",
+        "blocked": true,
+        "exception": "SchemaIntegrityViolation",
+        "code": "ATK-12",
+        "law": "CRYPTO",
+        "message": "SHA-256 tamper detected on golden_vectors.json: expected=c8cdb1a8ac475325d72fa9ff698378a7a2bd9872f9c5fff912df5538991aa34f, python=1fa37ab56cc8f1285604a2e07df8e45faf8511de2bd9c8dd758de0f77d1c0e53, cpp=1fa37ab56cc8f1285604a2e07df8e45faf8511de2bd9c8dd758de0f77d1c0e53."
+      }
+    ]
+  }
+}
