@@ -16,7 +16,7 @@
 </p>
 
 <!-- fleet:constellation:start -->
-> **[@inSeas0n Research Constellation](https://github.com/inSeas0n)** · [Pillar III · Formal Verification & Silicon](https://jordanendres.com/systems) · Related: [`probcert-frontier`](https://github.com/inSeas0n/probcert-frontier) · [`sqlcert-frontier`](https://github.com/inSeas0n/sqlcert-frontier) · [`typeconfguard-frontier`](https://github.com/inSeas0n/typeconfguard-frontier) · [`qeccert-frontier`](https://github.com/inSeas0n/qeccert-frontier) · [Agent Index](llms.txt) · [All Repos](https://github.com/inSeas0n/inSeas0n/blob/main/docs/CATALOG.md)
+> **[@inSeas0n Research Constellation](https://github.com/inSeas0n)** · [Pillar III · Formal Verification & Silicon](https://jordanendres.com/systems) · Related: [`probcert-frontier`](https://github.com/inSeas0n/probcert-frontier) · [`sqlcert-frontier`](https://github.com/inSeas0n/sqlcert-frontier) · [`typeconfguard-frontier`](https://github.com/inSeas0n/typeconfguard-frontier) · [`costcert-frontier`](https://github.com/inSeas0n/costcert-frontier) · [Agent Index](llms.txt) · [All Repos](https://github.com/inSeas0n/inSeas0n/blob/main/docs/CATALOG.md)
 <!-- fleet:constellation:end -->
 
 # StatCert (`v1.0.0`): Proof-Carrying Study-Design Types & Source-Exclusion Certifier

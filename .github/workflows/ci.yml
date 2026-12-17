@@ -1,80 +1,109 @@
-name: StatCert CI
+name: CI
 
 on:
   push:
     branches: [main]
   pull_request:
-    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CUDA_VISIBLE_DEVICES: "-1"
+  HIPPO_TELEMETRY: "0"
+  CONNECTOME_DISABLE_LEDGER: "1"
+  PYTHONUTF8: "1"
 
 jobs:
   verify:
     runs-on: ubuntu-latest
-    env:
-      CUDA_VISIBLE_DEVICES: "-1"
-      HIPPO_TELEMETRY: "0"
-      CONNECTOME_DISABLE_LEDGER: "1"
-      PYTHONUTF8: "1"
+    timeout-minutes: 25
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout repository
+        uses: actions/checkout@v4
 
       - name: Verify SHA256SUMS.txt integrity manifest
-        run: sha256sum -c SHA256SUMS.txt
-
-      - name: Install elan and Lean 4.37.0
+        shell: bash
         run: |
-          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.37.0
+          set -euo pipefail
+          sha256sum -c SHA256SUMS.txt
+
+      - name: Cache elan toolchains
+        uses: actions/cache@v4
+        with:
+          path: ~/.elan
+          key: elan-${{ runner.os }}-${{ hashFiles('lean/lean-toolchain') }}
+
+      - name: Install Lean 4 toolchain via elan
+        shell: bash
+        run: |
+          set -euo pipefail
+          export PATH="$HOME/.elan/bin:$PATH"
+          if ! command -v elan >/dev/null 2>&1; then
+            curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          fi
+          TOOLCHAIN="$(tr -d '\r\n' < lean/lean-toolchain)"
+          elan toolchain install "$TOOLCHAIN"
+          elan default "$TOOLCHAIN"
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
 
-      - name: Build Lean 4.37.0 tower, VerifyAxioms, EmitGoldenVectors, and 10 negative controls
+      - name: Build Lean 4.37.0 tower, Challenge, VerifyAxioms, EmitGoldenVectors, and 10 negative controls
+        shell: bash
         run: |
+          set -euo pipefail
           lake -d lean build
-          (cd lean && lake env lean -D warningAsError=true -D warn.sorry=true VerifyAxioms.lean)
+          lake -d lean env lean -D warningAsError=true -D warn.sorry=true lean/Challenge.lean
+          lake -d lean env lean -D warningAsError=true -D warn.sorry=true lean/VerifyAxioms.lean
           (cd lean && lake env lean -D warningAsError=true -D warn.sorry=true --run EmitGoldenVectors.lean)
           git diff --exit-code artifacts/golden_vectors.json artifacts/golden_vectors.json.sha256
           for f in lean/neg/neg_*.lean; do
-            if lake -d lean env lean "$f" >/dev/null 2>&1; then
-              echo "ERROR: negative control unexpectedly passed: $f"
+            echo "Checking negative control: $f"
+            if lake -d lean env lean "$f" >/tmp/neg.out 2>&1; then
+              echo "ERROR: negative control unexpectedly succeeded: $f"
+              cat /tmp/neg.out
               exit 1
             fi
           done
 
-      - name: Build portable C++20 shared library (zero-FMA)
+      - name: Build portable C++20 shared library (zero-FMA scalar fallback)
+        shell: bash
         run: |
+          set -euo pipefail
           mkdir -p artifacts/build
-          g++ -O2 -std=c++20 -ffp-contract=off -shared -fPIC -DSTATCERT_BUILDING_DLL \
+          g++ -O2 -std=c++20 -ffp-contract=off -shared -fPIC \
             csrc/statcert_avx512.cpp -o artifacts/build/libstatcert_avx512.so
 
-      - name: Set up uv and Python dependencies
+      - name: Set up uv and Python environment
         uses: astral-sh/setup-uv@v5
-      - run: uv sync --extra dev
+        with:
+          enable-cache: true
+
+      - name: Sync Python dependencies
+        shell: bash
+        run: uv sync --locked --extra dev
 
       - name: Verify 3-way golden parity and Simon (1989) exact table
+        shell: bash
         run: |
+          set -euo pipefail
           uv run --no-sync statcert verify-golden
           uv run --no-sync statcert simon-table
 
       - name: Run Z3 + SymPy symbolic proofs
-        run: uv run --no-sync python proofs/symbolic/verify_statcert_z3.py
+        shell: bash
+        run: |
+          set -euo pipefail
+          uv run --no-sync python proofs/symbolic/verify_statcert_z3.py
 
       - name: Run pytest, ruff, and ty
+        shell: bash
         run: |
+          set -euo pipefail
           uv run --no-sync python -m pytest -v
           uv run --no-sync ruff check .
           uv run --no-sync ty check
-
-  verify-paper-pdf:
-    runs-on: ubuntu-latest
-    env:
-      CUDA_VISIBLE_DEVICES: "-1"
-      HIPPO_TELEMETRY: "0"
-      CONNECTOME_DISABLE_LEDGER: "1"
-      PYTHONUTF8: "1"
-    steps:
-      - uses: actions/checkout@v4
-      - uses: taiki-e/install-action@v2
-        with:
-          tool: tectonic
-      - name: Compile CC-BY-4.0 Technical Report (paper/main.pdf)
-        run: |
-          tectonic -X compile paper/main.tex
-          test -s paper/main.pdf
