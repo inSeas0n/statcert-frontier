@@ -3,6 +3,14 @@ message: "If you use StatCert in research or software, please cite it using this
 title: "StatCert: Proof-Carrying Study-Design Types, Blind-Holdout Linearity, Anytime-Valid e-Value/Ville Soundness & Source-Exclusion Claim Certifier"
 version: "1.0.0"
 date-released: "2026-12-17"
+doi: "10.5281/zenodo.25323449"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25323449"
+    description: "Zenodo archival DOI for v1.0.0"
+  - type: doi
+    value: "10.5281/zenodo.25323448"
+    description: "Zenodo concept DOI representing all versions (latest release)"
 type: software
 license:
   - MIT
